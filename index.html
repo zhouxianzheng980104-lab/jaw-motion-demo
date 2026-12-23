@@ -1387,6 +1387,77 @@ details[open]>summary>.icon { transform:rotate(90deg); }
   border-radius: 50%;
   background: #b5afea;
 }
+.plan-goal {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #5a5e78;
+}
+.plan-goal strong {
+  color: var(--ink);
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.plan-tips-box {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: #faf9f5;
+  border: 1px solid #ece7d8;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #59554a;
+}
+.plan-tips-box strong {
+  color: #7c5619;
+  font-weight: 700;
+  margin-right: 4px;
+}
+.plan-alert-box {
+  margin-top: 8px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: #fff5f6;
+  border: 1px solid #f4cad0;
+  border-left: 3px solid #d43849;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #8f2330;
+}
+.plan-alert-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.plan-alert-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #b82334;
+}
+.plan-alert-title .icon { width: 14px; height: 14px; flex: none; }
+.plan-alert-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #b82334;
+  white-space: nowrap;
+  padding: 2px 6px;
+  border-radius: 7px;
+  background: #fde3e6;
+}
+.plan-alert-link:hover { background: #fad3d8; }
+.plan-alert-link .icon { width: 13px; height: 13px; }
 
 .plan-task-list {
   margin-top: 11px;
@@ -1793,32 +1864,84 @@ const movements = {
 };
 const planTemplates = [
   { code: 'A1', group: '关节硬组织', window: '术后 1~3 天', stage: '炎症期早期', title: '冷疗护理',
-    freq: '每天 2–5 次', duration: '每次 5–10 分钟', heatWrap: false, actions: ['A'], hasVideo: false },
+    freq: '每天 2–5 次', duration: '每次 5–10 分钟', heatWrap: false, actions: ['A'], hasVideo: false,
+    goal: '控制肿胀和伤口渗出，让下颌保持休息，防止骨折段移位，本阶段不做运动训练。',
+    dontDo: '不做主动张口、侧向、前伸、后缩及被动张口；避免打哈欠大张口、咀嚼硬物、长时间讲话。',
+    caution: '冷敷每隔 5 分钟查看皮肤，发白或发麻即移开防冻伤；每次间隔 1–2 小时。',
+    warning: '面部肿胀短期内明显加重、伤口渗血、疼痛明显加剧、发热。' },
   { code: 'A2', group: '关节硬组织', window: '术后 4~7 天', stage: '炎症期后期', title: '热疗护理',
-    freq: '每天 2–5 次', duration: '每次 5–10 分钟', heatWrap: false, actions: ['B'], hasVideo: false },
+    freq: '每天 2–5 次', duration: '每次 5–10 分钟', heatWrap: false, actions: ['B'], hasVideo: false,
+    goal: '肿胀开始消退，改用热疗促进局部血流和渗出吸收，下颌仍以休息为主，继续保护骨愈合。',
+    dontDo: '仍不做主动张口、侧向、前伸、后缩及被动张口训练。',
+    caution: '如局部仍有明显肿胀或伤口渗血未止，暂缓热疗改用冷疗；热敷以温热舒适为准，勿过烫。',
+    warning: '肿胀加重、伤口渗血、疼痛加剧、发热。' },
   { code: 'A3', group: '关节硬组织', window: '术后 2~4 周', stage: '骨痂形成期', title: '主动下颌运动',
-    freq: '每天 2 次', duration: '每次 5–10 分钟', heatWrap: true, actions: ['B', 'C', 'D', 'E', 'F'], hasVideo: true },
+    freq: '每天 2 次', duration: '每次 5–10 分钟', heatWrap: true, actions: ['B', 'C', 'D', 'E', 'F'], hasVideo: true,
+    goal: '开始恢复下颌活动范围，同时纠正偏斜，防止关节粘连，动作要慢、对称。',
+    dontDo: '髁突骨折复位不良者不做后缩运动；疼痛超过 3 分不强行加大张口。',
+    caution: '疼痛控制在 3 分以内（0 分不痛、10 分剧痛），超过就减小幅度；全程对镜做，下巴勿偏斜。',
+    warning: '训练中或训练后出现剧烈疼痛、肿胀重新加重、关节卡住打不开。' },
   { code: 'A4', group: '关节硬组织', window: '术后 1 个月后 · 张口 >30 mm', stage: '重建期', title: '主动运动巩固',
-    freq: '每天 2 次', duration: '每次 5–10 分钟', heatWrap: true, actions: ['B', 'C', 'D', 'E', 'F'], hasVideo: true },
+    freq: '每天 2 次', duration: '每次 5–10 分钟', heatWrap: true, actions: ['B', 'C', 'D', 'E', 'F'], hasVideo: true,
+    goal: '张口度已接近目标，重点是每天坚持、把两侧幅度练对称，防止关节粘连和强直。',
+    dontDo: '不要因“感觉好了”就停练（本阶段最易反复）；髁突复位不良者不做后缩运动。',
+    caution: '侧向移动留意两侧幅度是否一致，差得多的一侧可多练 2 组；疼痛超过 3 分减小幅度。',
+    warning: '张口距离连续两周变小、出现关节弹响伴疼痛、关节卡住。' },
   { code: 'A5', group: '关节硬组织', window: '术后 1 个月后 · 张口 25~30 mm', stage: '重建期', title: '主动 + 手法被动张口',
-    freq: '每天 2 次', duration: '每次 5–10 分钟', heatWrap: true, actions: ['B', 'C', 'D', 'E', 'F', 'G'], hasVideo: true },
+    freq: '每天 2 次', duration: '每次 5–10 分钟', heatWrap: true, actions: ['B', 'C', 'D', 'E', 'F', 'G'], hasVideo: true,
+    goal: '主动训练之外加手法被动张口，帮助突破瘢痕和挛缩限制。',
+    dontDo: '勿未经医护示范自行手法加力；髁突复位不良者不做后缩运动。',
+    caution: '手法被动张口须先由医护示范确认方法；在能耐受的牵拉痛范围内做，疼痛控制在 3 分以内。',
+    warning: '剧痛、关节明显肿胀、张口距离突然变小。' },
   { code: 'A6', group: '关节硬组织', window: '术后 1 个月后 · 张口 <25 mm', stage: '重建期', title: '主动 + 辅助工具被动张口',
-    freq: '每天 3–5 次', duration: '每次 10–15 分钟', heatWrap: true, actions: ['B', 'C', 'D', 'E', 'F', 'H'], hasVideo: true },
+    freq: '每天 3–5 次', duration: '每次 10–15 分钟', heatWrap: true, actions: ['B', 'C', 'D', 'E', 'F', 'H'], hasVideo: true,
+    goal: '被动训练为主、主动为辅，尽快把张口度拉起来，防止进一步挛缩。',
+    dontDo: '不要自行更改工具种类或加大开口度；髁突复位不良者不做后缩运动。',
+    caution: '工具种类和目标开口度由医护设定；训练分散到早、中、晚更有效；关节痛肿加剧先减量观察。',
+    warning: '剧痛、关节肿胀、张口度持续不改善甚至下降。' },
   { code: 'B1', group: '关节软组织', window: '术后 1~3 天', stage: '炎症期早期', title: '冷疗护理',
-    freq: '每天 2–5 次', duration: '每次 5–10 分钟', heatWrap: false, actions: ['A'], hasVideo: false },
+    freq: '每天 2–5 次', duration: '每次 5–10 分钟', heatWrap: false, actions: ['A'], hasVideo: false,
+    goal: '以关节稳定为主，避免大幅度活动引起关节盘再移位，本阶段不做运动训练。',
+    dontDo: '不做主动张口、侧向、前伸、后缩及被动张口；避免大张口、打哈欠张太大、咀嚼硬物。',
+    caution: '冷敷时每隔几分钟查看一次皮肤，避免冻伤。',
+    warning: '肿胀加重、伤口渗血、疼痛加剧、发热、开口时关节有卡住感。' },
   { code: 'B2', group: '关节软组织', window: '术后 4~7 天', stage: '炎症期后期', title: '热疗护理',
-    freq: '每天 2–5 次', duration: '每次 5–10 分钟', heatWrap: false, actions: ['B'], hasVideo: false },
+    freq: '每天 2–5 次', duration: '每次 5–10 分钟', heatWrap: false, actions: ['B'], hasVideo: false,
+    goal: '改善局部循环、促进渗出吸收，关节仍以稳定为主，不做大张口。',
+    dontDo: '仍不做主动张口和被动张口训练；避免大张口和咀嚼硬物。',
+    caution: '局部仍明显肿胀或渗血未止时暂缓热疗。',
+    warning: '肿胀加重、渗血、疼痛加剧、发热。' },
   { code: 'B3', group: '关节软组织', window: '术后 1 周后', stage: '瘢痕形成与稳定期', title: '主动协调训练',
-    freq: '每天 2–5 次', duration: '每次 5–10 分钟', heatWrap: true, actions: ['B', 'C', 'D', 'E'], hasVideo: true },
+    freq: '每天 2–5 次', duration: '每次 5–10 分钟', heatWrap: true, actions: ['B', 'C', 'D', 'E'], hasVideo: true,
+    goal: '逐步进行协调训练，促进盘后附着区张力恢复，逐步扩大运动范围和力量。',
+    dontDo: '不做后缩运动（关节盘复位术后禁用）；不做手法/工具被动张口（除非医护另有要求）；避免打哈欠大张口、咬硬物。',
+    caution: '仅练开口、侧向、前伸三个方向，动作放慢、幅度逐周增加；疼痛控制在 3 分以内。',
+    warning: '关节弹响明显增多、开口时关节卡住、疼痛加剧、张口度变小。' },
   { code: 'C1', group: '关节外组织', window: '术后 1~3 天', stage: '炎症期早期', title: '冷疗护理',
-    freq: '每天 2–5 次', duration: '每次 5–10 分钟', heatWrap: false, actions: ['A'], hasVideo: false },
+    freq: '每天 2–5 次', duration: '每次 5–10 分钟', heatWrap: false, actions: ['A'], hasVideo: false,
+    goal: '控制肿胀与渗出，为术后第 4 天开始低幅度主动运动做准备。',
+    dontDo: '不做主动张口和被动张口训练；避免大张口、咀嚼硬物。',
+    caution: '游离组织瓣或广泛切除术后，冷疗位置避开皮瓣观察区（范围遵医嘱）；冷敷隔几分钟查看皮肤。',
+    warning: '肿胀加重、伤口渗血、皮瓣颜色或温度改变、发热。' },
   { code: 'C2', group: '关节外组织', window: '术后 4~7 天', stage: '炎症期后期', title: '低幅度主动运动',
     freq: '每天 3 次', duration: '每次 5–10 分钟', heatWrap: true, actions: ['B', 'C', 'D', 'E'], hasVideo: true,
+    goal: '尽早启动低幅度主动运动，防止瘢痕早期挛缩把张口度“锁死”。',
+    dontDo: '不做手法/工具被动张口，不做后缩运动；不追求大幅度，以不痛和不牵扯伤口为准。',
+    caution: '幅度宁可小、次数要够，每天坚持；疼痛≤3 分；有皮瓣者注意伤口张力和引流管，出现牵拉痛即减幅。',
+    warning: '伤口裂开或渗血、皮瓣颜色改变、疼痛明显加剧、发热。',
     overrides: { C: { title: '低幅度主动张口', dose: '不痛范围内 · 停 5–10 秒 · 约 10 次', method: '张嘴到不痛的范围，不追求大幅度，保持 5–10 秒后慢慢闭上。' } } },
   { code: 'C3', group: '关节外组织', window: '术后 2~4 周', stage: '瘢痕期', title: '主动 + 手法被动张口',
-    freq: '每天 3 次', duration: '每次 5–10 分钟', heatWrap: true, actions: ['B', 'C', 'D', 'E', 'G'], hasVideo: true },
+    freq: '每天 3 次', duration: '每次 5–10 分钟', heatWrap: true, actions: ['B', 'C', 'D', 'E', 'G'], hasVideo: true,
+    goal: '增加被动张口训练，减少瘢痕挛缩，维持并继续扩大已获得的张口度。',
+    dontDo: '不做工具被动张口（除非医护另有要求）；不做后缩运动。',
+    caution: '手法被动张口须先由医护示范确认方法；在牵拉痛范围内做，疼痛控制在 3 分以内，剧痛立即停。',
+    warning: '剧痛、伤口异常、张口度连续一周下降。' },
   { code: 'C4', group: '关节外组织', window: '术后 1 个月后 / 放疗后', stage: '纤维化期', title: '主动 + 辅助工具被动张口',
-    freq: '每天 3 次', duration: '每次 5–10 分钟', heatWrap: true, actions: ['B', 'C', 'D', 'E', 'H'], hasVideo: true }
+    freq: '每天 3 次', duration: '每次 5–10 分钟', heatWrap: true, actions: ['B', 'C', 'D', 'E', 'H'], hasVideo: true,
+    goal: '持续被动训练，维持或改善肌肉长度，防止张口度在放疗期间持续下降。',
+    dontDo: '不做后缩运动；放疗期间不自行增加训练强度或工具开口度。',
+    caution: '放疗期常伴口干、黏膜疼痛，练后注意漱口保持口腔清洁；训练强度取偏低一档，明显不适即暂停。',
+    warning: '口腔黏膜明显破溃疼痛、张口度持续下降、局部肿胀或疼痛加剧。' }
 ];
 
 const getTemplate = code => planTemplates.find(t => t.code === code) || planTemplates[0];
@@ -1883,6 +2006,10 @@ function buildPlanSnapshot(templateCode, { actions, includeManual = true, includ
     actions: chosen,
     includeManual: Boolean(includeManual),
     includeVideo: Boolean(includeVideo),
+    goal: tpl.goal,
+    dontDo: tpl.dontDo,
+    caution: tpl.caution,
+    warning: tpl.warning,
     overrides: tpl.overrides ? { ...tpl.overrides } : undefined,
     note,
     doctor,
@@ -2789,6 +2916,12 @@ function planHeaderMeta(date, plan) {
 }
 
 function planBodyHtml(id, plan, { interactive = true } = {}) {
+  const tpl = getTemplate(plan.code);
+  const goal = plan.goal || tpl.goal;
+  const dontDo = plan.dontDo || tpl.dontDo;
+  const caution = plan.caution || tpl.caution;
+  const warning = plan.warning || tpl.warning;
+  const canConsultDoctor = interactive && state.role === 'patient' && Boolean(assignedDoctor(activePatientId()));
   const hasVideo = Boolean(plan.includeVideo);
   const hasManual = plan.includeManual !== false;
   const resButtons = [];
@@ -2807,8 +2940,20 @@ function planBodyHtml(id, plan, { interactive = true } = {}) {
       <span class="plan-dose-sep" aria-hidden="true"></span>
       <span>${escapeText(plan.duration)}</span>
     </div>
+    ${goal ? `<p class="plan-goal"><strong>阶段目标：</strong>${escapeText(goal)}</p>` : ''}
     <div class="plan-task-list">${planTaskRows(plan)}</div>
     ${plan.note ? `<div class="plan-doctor-note"><strong>${escapeText(plan.doctor || '随访')}医生建议</strong>${escapeText(plan.note)}</div>` : ''}
+    ${(dontDo || caution) ? `<div class="plan-tips-box">
+      ${dontDo ? `<p><strong>本阶段不做：</strong>${escapeText(dontDo)}</p>` : ''}
+      ${caution ? `<p><strong>要注意：</strong>${escapeText(caution)}</p>` : ''}
+    </div>` : ''}
+    ${warning ? `<div class="plan-alert-box">
+      <div class="plan-alert-head">
+        <span class="plan-alert-title">${icon('alert')}出现以下情况请暂停并联系医护</span>
+        ${canConsultDoctor ? `<button type="button" class="plan-alert-link" data-action="consult-doctor">联系医生${icon('next')}</button>` : ''}
+      </div>
+      <p>${escapeText(warning)}</p>
+    </div>` : ''}
     ${resButtons.length ? `<div class="plan-resources ${resButtons.length === 1 ? 'single' : ''}">${resButtons.join('')}</div>` : ''}`;
 }
 
