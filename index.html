@@ -2276,7 +2276,7 @@ function resultPage() {
   const isClinical = state.role === 'clinical';
   const marked = state.resultMode === 'marked';
   return {title: '测量结果', back: isClinical ? 'patient-detail' : state.recordBack || 'home', body: `<div class="stack result-layout">
-    <div class="row"><div><h2>${escapeText(currentPatient.name)}</h2><time class="muted fine">${timeLabel(record.date)}</time></div>${pill(record.photos.every(image => image.sample) ? '示例数据与解读' : '演示结果 · 未分析照片')}</div>
+    <div class="row"><div><h2>${escapeText(currentPatient.name)}</h2><time class="muted fine">${timeLabel(record.date)}</time></div></div>
     <section>
       ${stats(record.values)}
     </section>
@@ -2284,7 +2284,7 @@ function resultPage() {
     <section class="stack">
       <div class="row">${heading(marked ? '标志点示意' : '原始照片')}
         <button type="button" class="toggle-points" data-action="result-mode" aria-pressed="${marked}">
-          ${icon(marked ? 'scan' : 'add')}${marked ? '查看原图' : '添加标志点'}
+          ${icon('scan')}${marked ? '查看原图' : '查看标志点'}
         </button>
       </div>
       ${segments(poses, 'pose', state.activePose)}
