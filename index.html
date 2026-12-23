@@ -1279,11 +1279,6 @@ details[open]>summary>.icon { transform:rotate(90deg); }
   font-weight: 400;
   color: var(--muted);
 }
-.dose-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
 .action-toggle-grid {
   display: flex;
   flex-wrap: wrap;
@@ -1916,10 +1911,7 @@ function recommendPlan(item, record = reviewRecord(item)) {
     reason
   };
 }
-const FREQ_OPTIONS = ['每天 1 次', '每天 2 次', '每天 3 次', '每天 2–5 次', '每天 3–5 次'];
-const DURATION_OPTIONS = ['每次 5–10 分钟', '每次 10–15 分钟', '每次 15–20 分钟'];
-
-function buildPlanSnapshot(templateCode, { actions, freq, duration, includeManual = true, includeVideo = true, note = '', doctor, publishedAt, archived = false } = {}) {
+function buildPlanSnapshot(templateCode, { actions, includeManual = true, includeVideo = true, note = '', doctor, publishedAt, archived = false } = {}) {
   const tpl = getTemplate(templateCode);
   const chosen = sortActionCodes(actions?.length ? actions : tpl.actions);
   const exercise = hasExerciseActions(chosen);
@@ -1930,8 +1922,8 @@ function buildPlanSnapshot(templateCode, { actions, freq, duration, includeManua
     stage: tpl.stage,
     title: tpl.title,
     name: `${tpl.code} · ${tpl.title}`,
-    freq: freq || tpl.freq,
-    duration: duration || tpl.duration,
+    freq: tpl.freq,
+    duration: tpl.duration,
     heatWrap: chosen.includes('B') && exercise,
     actions: chosen,
     includeManual: Boolean(includeManual),
@@ -2692,22 +2684,16 @@ function reviewPage() {
   </div>`,footer:'<button class="button primary" type="submit" form="review-form">审核并发布</button>'};
 }
 
-function syncReviewDraft({ code, actions, freq, duration, note }) {
+function syncReviewDraft({ code, actions, note }) {
   if (!reviewDraft) return;
   const s = reviewDraft.suggested;
   reviewDraft.code = code ?? reviewDraft.code;
   reviewDraft.actions = actions ? [...actions] : reviewDraft.actions;
-  reviewDraft.freq = freq ?? reviewDraft.freq;
-  reviewDraft.duration = duration ?? reviewDraft.duration;
   if (note !== undefined) reviewDraft.note = note;
   reviewDraft.modified = reviewDraft.code !== s.code
-    || reviewDraft.freq !== s.freq
-    || reviewDraft.duration !== s.duration
     || reviewDraft.actions.join(',') !== s.actions.join(',');
   reviewDraft.plan = buildPlanSnapshot(reviewDraft.code, {
     actions: reviewDraft.actions,
-    freq: reviewDraft.freq,
-    duration: reviewDraft.duration,
     includeManual: true,
     includeVideo: true,
     note: reviewDraft.note.trim(),
@@ -2731,8 +2717,6 @@ function setupReview() {
     suggested,
     code: suggested.code,
     actions: [...suggested.actions],
-    freq: suggested.freq,
-    duration: suggested.duration,
     note: '',
     modified: false,
     plan: null
@@ -2749,19 +2733,10 @@ function openEditReviewSheet() {
       `<option value="${t.code}"${t.code === reviewDraft.code ? ' selected' : ''}>${t.code} · ${escapeText(t.title)}（${escapeText(t.window)}）</option>`
     ).join('')}</optgroup>`
   ).join('');
-  const freqHtml = FREQ_OPTIONS.map(v => `<option value="${v}"${v === reviewDraft.freq ? ' selected' : ''}>${v}</option>`).join('');
-  const durHtml = DURATION_OPTIONS.map(v => `<option value="${v}"${v === reviewDraft.duration ? ' selected' : ''}>${v}</option>`).join('');
   displaySheet('修改方案', `<form class="edit-review-form" id="edit-review-form" data-form="edit-review">
     <label class="form-row"><strong>方案模板</strong>
       <select name="plan" required>${optionsHtml}</select>
     </label>
-    <div class="form-row">
-      <strong>频次与时长</strong>
-      <div class="dose-grid">
-        <select name="freq" aria-label="每日频次">${freqHtml}</select>
-        <select name="duration" aria-label="单次时长">${durHtml}</select>
-      </div>
-    </div>
     <div class="form-row">
       <div class="field-head"><strong>训练项目</strong><small>点选可增减</small></div>
       <div class="action-toggle-grid" id="sheet-action-chips"></div>
@@ -2791,8 +2766,6 @@ function openEditReviewSheet() {
     tempCode = form.elements.plan.value;
     const tpl = getTemplate(tempCode);
     tempActions = [...tpl.actions];
-    form.elements.freq.value = tpl.freq;
-    form.elements.duration.value = tpl.duration;
     renderChips();
   });
 
@@ -2814,20 +2787,13 @@ function openEditReviewSheet() {
     tempCode = s.code;
     tempActions = [...s.actions];
     form.elements.plan.value = s.code;
-    form.elements.freq.value = s.freq;
-    form.elements.duration.value = s.duration;
     renderChips();
   });
 
   form.addEventListener('submit', event => {
     event.preventDefault();
     event.stopPropagation();
-    syncReviewDraft({
-      code: tempCode,
-      actions: tempActions,
-      freq: form.elements.freq.value,
-      duration: form.elements.duration.value
-    });
+    syncReviewDraft({ code: tempCode, actions: tempActions });
     sheet.close();
   });
 }
