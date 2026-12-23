@@ -1263,27 +1263,9 @@ details[open]>summary>.icon { transform:rotate(90deg); }
   margin-top: 12px;
   padding-top: 10px;
   border-top: 1px dashed #dcdaf4;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
   font-size: 12.5px;
   color: var(--muted);
 }
-.preview-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  color: var(--accent-dark);
-  font-size: 13px;
-  font-weight: 700;
-  padding: 4px 8px;
-  border-radius: 8px;
-  background: #eceaff;
-  white-space: nowrap;
-}
-.preview-link:hover { background: #e1ddff; }
-.preview-link .icon { width: 14px; height: 14px; }
 
 .review-editor {
   display: grid;
@@ -1339,26 +1321,18 @@ details[open]>summary>.icon { transform:rotate(90deg); }
 .asset-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   padding: 7px 12px;
   border-radius: 10px;
-  background: #fff;
-  border: 1px solid #dcdce9;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink);
-  cursor: pointer;
-}
-.asset-pill:has(input:checked) {
   background: #f0eeff;
-  border-color: #c5bff7;
+  border: 1px solid #c5bff7;
+  font-size: 13px;
+  font-weight: 650;
   color: var(--accent-dark);
 }
-.asset-pill input {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--accent);
-  margin: 0;
+.asset-pill .icon {
+  width: 14px;
+  height: 14px;
 }
 
 .plan-card {
@@ -1888,11 +1862,11 @@ function recommendPlan(item, record = reviewRecord(item)) {
     ...tpl,
     actions: [...tpl.actions],
     includeManual: true,
-    includeVideo: tpl.hasVideo,
+    includeVideo: true,
     reason
   };
 }
-function buildPlanSnapshot(templateCode, { actions, includeManual = true, includeVideo, note = '', doctor, publishedAt, archived = false } = {}) {
+function buildPlanSnapshot(templateCode, { actions, includeManual = true, includeVideo = true, note = '', doctor, publishedAt, archived = false } = {}) {
   const tpl = getTemplate(templateCode);
   const chosen = sortActionCodes(actions?.length ? actions : tpl.actions);
   const exercise = hasExerciseActions(chosen);
@@ -1908,7 +1882,7 @@ function buildPlanSnapshot(templateCode, { actions, includeManual = true, includ
     heatWrap: chosen.includes('B') && exercise,
     actions: chosen,
     includeManual: Boolean(includeManual),
-    includeVideo: includeVideo === undefined ? (tpl.hasVideo && exercise) : Boolean(includeVideo),
+    includeVideo: Boolean(includeVideo),
     overrides: tpl.overrides ? { ...tpl.overrides } : undefined,
     note,
     doctor,
@@ -2626,21 +2600,13 @@ function patientDetail() {
 }
 
 let reviewDraft = null;
-function renderReviewSummary(plan, badgeText) {
-  const heatNote = plan.heatWrap ? '（训练前后各热敷 5–10 分钟）' : '';
+function renderReviewSummary(plan) {
   const chips = plan.actions.map(code => `<span class="move-chip">${escapeText(resolveMove(code, plan).short)}</span>`).join('');
-  const assets = [plan.includeManual ? '训练手册' : '', plan.includeVideo ? '教学视频' : ''].filter(Boolean).join(' · ') || '仅文字方案';
-  return `<div class="row">
-      <span class="suggested-label">${icon('sparkle')}${badgeText ? 'AI 建议方案' : '当前拟发布方案'}</span>
-      ${pill(badgeText || `${plan.group} · ${plan.code}`)}
-    </div>
+  return `<span class="suggested-label">推荐方案</span>
     <h2>${escapeText(plan.code)} · ${escapeText(plan.title)}</h2>
-    <p class="suggested-dose">${escapeText(plan.freq)} · ${escapeText(plan.duration)}${heatNote}</p>
+    <p class="suggested-dose">${escapeText(plan.freq)} · ${escapeText(plan.duration)}</p>
     <div class="suggested-chips">${chips}</div>
-    <div class="suggested-foot">
-      <span>附带：${escapeText(assets)}</span>
-      <button type="button" class="preview-link" data-action="preview-review">预览患者端${icon('next')}</button>
-    </div>`;
+    <div class="suggested-foot">附带：训练手册 · 教学视频</div>`;
 }
 
 function reviewPage() {
@@ -2664,7 +2630,7 @@ function reviewPage() {
       <div class="review-metrics">${metricCards}</div>
     </section>
     <section class="suggested-card" id="review-summary">
-      ${renderReviewSummary(suggested, suggested.reason)}
+      ${renderReviewSummary(suggested)}
     </section>
     <form class="stack" id="review-form" data-form="review" data-record="${target.id}">
       <div class="role-switch decision-switch" role="group" aria-label="审核决定">${decisions.map(([value,label])=>
@@ -2680,8 +2646,8 @@ function reviewPage() {
         <div class="form-row">
           <strong>配套资料</strong>
           <div class="asset-toggle-row">
-            <label class="asset-pill"><input type="checkbox" name="includeManual" checked>训练手册（图文/PDF）</label>
-            <label class="asset-pill"><input type="checkbox" name="includeVideo" ${suggested.includeVideo ? 'checked' : ''}>教学视频</label>
+            <span class="asset-pill">${icon('check')}训练手册</span>
+            <span class="asset-pill">${icon('check')}教学视频</span>
           </div>
         </div>
       </div>
@@ -2699,31 +2665,19 @@ function setupReview() {
   const form = screen.querySelector('#review-form');
   const summaryBox = screen.querySelector('#review-summary');
   const chipBox = screen.querySelector('#review-action-chips');
-  const { plan, note, includeManual, includeVideo } = form.elements;
+  const { plan, note } = form.elements;
   const buttons = form.querySelectorAll('[data-decision]');
   const notes = new Map();
   let mode = 'suggest';
   let customCode = suggested.code;
   let customActions = [...suggested.actions];
-  let customManual = true;
-  let customVideo = suggested.includeVideo;
 
   const noteKey = () => mode === 'change' ? 'change-' + customCode : 'suggest';
   function currentSnapshot() {
-    if (mode === 'suggest') {
-      return buildPlanSnapshot(suggested.code, {
-        actions: suggested.actions,
-        includeManual: true,
-        includeVideo: suggested.includeVideo,
-        note: note.value.trim(),
-        doctor: state.doctor.name,
-        publishedAt: localTime().replace('T', ' ')
-      });
-    }
-    return buildPlanSnapshot(customCode, {
-      actions: customActions,
-      includeManual: customManual,
-      includeVideo: customVideo,
+    return buildPlanSnapshot(mode === 'suggest' ? suggested.code : customCode, {
+      actions: mode === 'suggest' ? suggested.actions : customActions,
+      includeManual: true,
+      includeVideo: true,
       note: note.value.trim(),
       doctor: state.doctor.name,
       publishedAt: localTime().replace('T', ' ')
@@ -2740,7 +2694,7 @@ function setupReview() {
   function refreshSummary() {
     const snap = currentSnapshot();
     reviewDraft = { recordId: target.id, date: target.date, plan: snap };
-    summaryBox.innerHTML = renderReviewSummary(snap, mode === 'suggest' ? suggested.reason : '');
+    summaryBox.innerHTML = renderReviewSummary(snap);
   }
   function applyMode(next) {
     notes.set(noteKey(), note.value);
@@ -2751,8 +2705,6 @@ function setupReview() {
     buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.decision === mode));
     if (mode === 'change') {
       plan.value = customCode;
-      includeManual.checked = customManual;
-      includeVideo.checked = customVideo;
       renderChips();
     }
     refreshSummary();
@@ -2762,10 +2714,6 @@ function setupReview() {
     customCode = plan.value;
     const tpl = getTemplate(customCode);
     customActions = [...tpl.actions];
-    customManual = true;
-    customVideo = tpl.hasVideo;
-    includeManual.checked = customManual;
-    includeVideo.checked = customVideo;
     note.value = notes.get(noteKey()) || '';
     renderChips();
     refreshSummary();
@@ -2780,15 +2728,9 @@ function setupReview() {
     } else {
       customActions = sortActionCodes([...customActions, code]);
     }
-    if (!hasExerciseActions(customActions)) {
-      customVideo = false;
-      includeVideo.checked = false;
-    }
     renderChips();
     refreshSummary();
   });
-  includeManual.addEventListener('change', () => { customManual = includeManual.checked; refreshSummary(); });
-  includeVideo.addEventListener('change', () => { customVideo = includeVideo.checked; refreshSummary(); });
   note.addEventListener('input', refreshSummary);
   buttons.forEach(b => b.addEventListener('click', () => applyMode(b.dataset.decision)));
   applyMode('suggest');
@@ -2942,11 +2884,6 @@ function openManualSheet(recordId) {
     </div>
     <a class="pdf-download-btn" href="${REHAB_BROCHURE_URL}" download="术后康复训练手册.pdf">${icon('download')}下载 PDF</a>
   </div>`);
-}
-
-function openReviewPreviewSheet() {
-  if (!reviewDraft) return;
-  displaySheet('患者端效果预览', `<div style="margin-top:12px">${planCard({ id: reviewDraft.recordId, date: reviewDraft.date, plan: reviewDraft.plan }, { interactive: true })}</div>`);
 }
 
 const prompts = [
@@ -3861,7 +3798,6 @@ if (state.currentPatientId === id) {
 const actions = {
   'plan-video': openVideoSheet,
   'plan-manual': openManualSheet,
-  'preview-review': openReviewPreviewSheet,
   inbox() {
     if (state.role==='clinical') return go('inbox');
     startChat(null, {tab:'doctor', back:null});
