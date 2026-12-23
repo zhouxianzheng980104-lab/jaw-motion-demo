@@ -1214,10 +1214,11 @@ details[open]>summary>.icon { transform:rotate(90deg); }
 }
 
 .suggested-card {
-  padding: 15px 16px;
-  background: #f6f6ff;
-  border: 1px solid #e4e2fa;
+  padding: 15px;
+  background: #fff;
+  border: 1px solid #e4e4f3;
   border-radius: 18px;
+  box-shadow: 0 4px 14px #3a348808;
 }
 .suggested-card .row {
   align-items: center;
@@ -1230,63 +1231,58 @@ details[open]>summary>.icon { transform:rotate(90deg); }
   font-weight: 700;
   color: var(--accent-dark);
 }
-.suggested-label .icon { width: 15px; height: 15px; }
-.suggested-card h2 {
-  margin-top: 7px;
-  font-size: 18px;
-  line-height: 1.35;
-}
-.suggested-dose {
-  margin-top: 5px;
-  font-size: 13.5px;
-  color: #50536d;
-  line-height: 1.5;
-}
-.suggested-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 11px;
-}
-.move-chip {
+.edit-plan-btn {
   display: inline-flex;
   align-items: center;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: #fff;
-  border: 1px solid #dcd9f6;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: #f1f0ff;
   color: var(--accent-dark);
-  font-size: 12px;
-  font-weight: 650;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.edit-plan-btn:hover { background: #e6e3ff; }
+.edit-plan-btn .icon { width: 14px; height: 14px; }
+.suggested-card h2 {
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 1.35;
 }
 .suggested-foot {
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px dashed #dcdaf4;
+  margin-top: 11px;
+  padding-top: 9px;
+  border-top: 1px solid #efeff8;
   font-size: 12.5px;
   color: var(--muted);
 }
 
-.review-editor {
+.edit-review-form {
   display: grid;
-  gap: 13px;
-  padding: 14px;
-  border-radius: 16px;
-  background: #fafaff;
-  border: 1px solid #e7e6f8;
+  gap: 14px;
+  margin-top: 14px;
 }
-.review-editor[hidden] { display: none; }
-.review-editor .form-row { gap: 6px; }
-.review-editor .field-head {
+.edit-review-form .form-row {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.edit-review-form select { min-height: 44px; }
+.edit-review-form .field-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
 }
-.review-editor .field-head small {
+.edit-review-form .field-head small {
   font-size: 12px;
   font-weight: 400;
   color: var(--muted);
+}
+.dose-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 .action-toggle-grid {
   display: flex;
@@ -1313,27 +1309,6 @@ details[open]>summary>.icon { transform:rotate(90deg); }
   color: var(--accent-dark);
 }
 .action-chip .icon { width: 13px; height: 13px; }
-.asset-toggle-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.asset-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 7px 12px;
-  border-radius: 10px;
-  background: #f0eeff;
-  border: 1px solid #c5bff7;
-  font-size: 13px;
-  font-weight: 650;
-  color: var(--accent-dark);
-}
-.asset-pill .icon {
-  width: 14px;
-  height: 14px;
-}
 
 .plan-card {
   padding: 15px;
@@ -1941,7 +1916,10 @@ function recommendPlan(item, record = reviewRecord(item)) {
     reason
   };
 }
-function buildPlanSnapshot(templateCode, { actions, includeManual = true, includeVideo = true, note = '', doctor, publishedAt, archived = false } = {}) {
+const FREQ_OPTIONS = ['每天 1 次', '每天 2 次', '每天 3 次', '每天 2–5 次', '每天 3–5 次'];
+const DURATION_OPTIONS = ['每次 5–10 分钟', '每次 10–15 分钟', '每次 15–20 分钟'];
+
+function buildPlanSnapshot(templateCode, { actions, freq, duration, includeManual = true, includeVideo = true, note = '', doctor, publishedAt, archived = false } = {}) {
   const tpl = getTemplate(templateCode);
   const chosen = sortActionCodes(actions?.length ? actions : tpl.actions);
   const exercise = hasExerciseActions(chosen);
@@ -1952,8 +1930,8 @@ function buildPlanSnapshot(templateCode, { actions, includeManual = true, includ
     stage: tpl.stage,
     title: tpl.title,
     name: `${tpl.code} · ${tpl.title}`,
-    freq: tpl.freq,
-    duration: tpl.duration,
+    freq: freq || tpl.freq,
+    duration: duration || tpl.duration,
     heatWrap: chosen.includes('B') && exercise,
     actions: chosen,
     includeManual: Boolean(includeManual),
@@ -2679,12 +2657,14 @@ function patientDetail() {
 }
 
 let reviewDraft = null;
-function renderReviewSummary(plan) {
-  const chips = plan.actions.map(code => `<span class="move-chip">${escapeText(resolveMove(code, plan).short)}</span>`).join('');
-  return `<span class="suggested-label">推荐方案</span>
+function renderReviewSummary(plan, modified = false) {
+  return `<div class="row">
+      <span class="suggested-label">${modified ? '已修改方案' : '推荐方案'}</span>
+      <button type="button" class="edit-plan-btn" data-action="edit-review">${icon('edit')}修改方案</button>
+    </div>
     <h2>${escapeText(plan.code)} · ${escapeText(plan.title)}</h2>
-    <p class="suggested-dose">${escapeText(plan.freq)} · ${escapeText(plan.duration)}</p>
-    <div class="suggested-chips">${chips}</div>
+    <span class="plan-title-dose">${escapeText(plan.freq)} · ${escapeText(plan.duration)}</span>
+    <div class="plan-task-list">${planTaskRows(plan)}</div>
     <div class="suggested-foot">附带：训练手册 · 教学视频</div>`;
 }
 
@@ -2692,13 +2672,6 @@ function reviewPage() {
   const item = patient(state.patient);
   const target = reviewRecord(item);
   const suggested = recommendPlan(item, target);
-  const decisions = [['suggest', '采用建议'], ['change', '修改方案']];
-  const groups = orderedTemplatesFor(item.surgery);
-  const optionsHtml = groups.map(({ group, items }) =>
-    `<optgroup label="${escapeText(group)}">${items.map(t =>
-      `<option value="${t.code}"${t.code === suggested.code ? ' selected' : ''}>${t.code} · ${escapeText(t.title)}（${escapeText(t.window)}）</option>`
-    ).join('')}</optgroup>`
-  ).join('');
   const metricCards = target.values.map((v, i) =>
     `<div class="review-metric"><span>${metrics[i]}</span><strong>${v.toFixed(2)}</strong><small>mm</small></div>`
   ).join('');
@@ -2709,27 +2682,9 @@ function reviewPage() {
       <div class="review-metrics">${metricCards}</div>
     </section>
     <section class="suggested-card" id="review-summary">
-      ${renderReviewSummary(suggested)}
+      ${renderReviewSummary(suggested, false)}
     </section>
     <form class="stack" id="review-form" data-form="review" data-record="${target.id}">
-      <div class="role-switch decision-switch" role="group" aria-label="审核决定">${decisions.map(([value,label])=>
-        `<button type="button" data-decision="${value}" aria-pressed="${value==='suggest'}">${label}</button>`).join('')}</div>
-      <div class="review-editor" data-manual hidden>
-        <label class="form-row"><strong>选择方案模板</strong>
-          <select name="plan" disabled required>${optionsHtml}</select>
-        </label>
-        <div class="form-row">
-          <div class="field-head"><strong>调整训练项目</strong><small>点选可增减</small></div>
-          <div class="action-toggle-grid" id="review-action-chips"></div>
-        </div>
-        <div class="form-row">
-          <strong>配套资料</strong>
-          <div class="asset-toggle-row">
-            <span class="asset-pill">${icon('check')}训练手册</span>
-            <span class="asset-pill">${icon('check')}教学视频</span>
-          </div>
-        </div>
-      </div>
       <label class="form-row"><strong>医生建议</strong>
         <textarea name="note" rows="3" maxlength="160" placeholder="填写给患者的建议（选填）"></textarea>
       </label>
@@ -2737,82 +2692,144 @@ function reviewPage() {
   </div>`,footer:'<button class="button primary" type="submit" form="review-form">审核并发布</button>'};
 }
 
+function syncReviewDraft({ code, actions, freq, duration, note }) {
+  if (!reviewDraft) return;
+  const s = reviewDraft.suggested;
+  reviewDraft.code = code ?? reviewDraft.code;
+  reviewDraft.actions = actions ? [...actions] : reviewDraft.actions;
+  reviewDraft.freq = freq ?? reviewDraft.freq;
+  reviewDraft.duration = duration ?? reviewDraft.duration;
+  if (note !== undefined) reviewDraft.note = note;
+  reviewDraft.modified = reviewDraft.code !== s.code
+    || reviewDraft.freq !== s.freq
+    || reviewDraft.duration !== s.duration
+    || reviewDraft.actions.join(',') !== s.actions.join(',');
+  reviewDraft.plan = buildPlanSnapshot(reviewDraft.code, {
+    actions: reviewDraft.actions,
+    freq: reviewDraft.freq,
+    duration: reviewDraft.duration,
+    includeManual: true,
+    includeVideo: true,
+    note: reviewDraft.note.trim(),
+    doctor: state.doctor.name,
+    publishedAt: localTime().replace('T', ' ')
+  });
+  const summaryBox = screen.querySelector('#review-summary');
+  if (summaryBox) summaryBox.innerHTML = renderReviewSummary(reviewDraft.plan, reviewDraft.modified);
+}
+
 function setupReview() {
   const item = patient(state.patient);
   const target = reviewRecord(item);
   const suggested = recommendPlan(item, target);
   const form = screen.querySelector('#review-form');
-  const summaryBox = screen.querySelector('#review-summary');
-  const chipBox = screen.querySelector('#review-action-chips');
-  const { plan, note } = form.elements;
-  const buttons = form.querySelectorAll('[data-decision]');
-  const notes = new Map();
-  let mode = 'suggest';
-  let customCode = suggested.code;
-  let customActions = [...suggested.actions];
+  const { note } = form.elements;
+  reviewDraft = {
+    recordId: target.id,
+    date: target.date,
+    surgery: item.surgery,
+    suggested,
+    code: suggested.code,
+    actions: [...suggested.actions],
+    freq: suggested.freq,
+    duration: suggested.duration,
+    note: '',
+    modified: false,
+    plan: null
+  };
+  syncReviewDraft({});
+  note.addEventListener('input', () => syncReviewDraft({ note: note.value }));
+}
 
-  const noteKey = () => mode === 'change' ? 'change-' + customCode : 'suggest';
-  function currentSnapshot() {
-    return buildPlanSnapshot(mode === 'suggest' ? suggested.code : customCode, {
-      actions: mode === 'suggest' ? suggested.actions : customActions,
-      includeManual: true,
-      includeVideo: true,
-      note: note.value.trim(),
-      doctor: state.doctor.name,
-      publishedAt: localTime().replace('T', ' ')
-    });
-  }
+function openEditReviewSheet() {
+  if (state.role !== 'clinical' || state.page !== 'review' || !reviewDraft) return;
+  const groups = orderedTemplatesFor(reviewDraft.surgery);
+  const optionsHtml = groups.map(({ group, items }) =>
+    `<optgroup label="${escapeText(group)}">${items.map(t =>
+      `<option value="${t.code}"${t.code === reviewDraft.code ? ' selected' : ''}>${t.code} · ${escapeText(t.title)}（${escapeText(t.window)}）</option>`
+    ).join('')}</optgroup>`
+  ).join('');
+  const freqHtml = FREQ_OPTIONS.map(v => `<option value="${v}"${v === reviewDraft.freq ? ' selected' : ''}>${v}</option>`).join('');
+  const durHtml = DURATION_OPTIONS.map(v => `<option value="${v}"${v === reviewDraft.duration ? ' selected' : ''}>${v}</option>`).join('');
+  displaySheet('修改方案', `<form class="edit-review-form" id="edit-review-form" data-form="edit-review">
+    <label class="form-row"><strong>方案模板</strong>
+      <select name="plan" required>${optionsHtml}</select>
+    </label>
+    <div class="form-row">
+      <strong>频次与时长</strong>
+      <div class="dose-grid">
+        <select name="freq" aria-label="每日频次">${freqHtml}</select>
+        <select name="duration" aria-label="单次时长">${durHtml}</select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field-head"><strong>训练项目</strong><small>点选可增减</small></div>
+      <div class="action-toggle-grid" id="sheet-action-chips"></div>
+    </div>
+    <div class="sheet-buttons">
+      <button type="button" class="button secondary" id="sheet-reset-review">恢复推荐</button>
+      <button type="submit" class="button primary">确认修改</button>
+    </div>
+  </form>`);
+
+  const form = sheet.querySelector('#edit-review-form');
+  const chipBox = sheet.querySelector('#sheet-action-chips');
+  let tempCode = reviewDraft.code;
+  let tempActions = [...reviewDraft.actions];
+
   function renderChips() {
-    const tpl = getTemplate(customCode);
+    const tpl = getTemplate(tempCode);
     chipBox.innerHTML = ACTION_ORDER.map(code => {
-      const selected = customActions.includes(code);
+      const selected = tempActions.includes(code);
       const mv = resolveMove(code, tpl);
       return `<button type="button" class="action-chip" data-toggle-action="${code}" aria-pressed="${selected}">${selected ? icon('check') : ''}${escapeText(mv.short)}</button>`;
     }).join('');
   }
-  function refreshSummary() {
-    const snap = currentSnapshot();
-    reviewDraft = { recordId: target.id, date: target.date, plan: snap };
-    summaryBox.innerHTML = renderReviewSummary(snap);
-  }
-  function applyMode(next) {
-    notes.set(noteKey(), note.value);
-    mode = next;
-    note.value = notes.get(noteKey()) || '';
-    form.querySelector('[data-manual]').hidden = mode === 'suggest';
-    plan.disabled = mode !== 'change';
-    buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.decision === mode));
-    if (mode === 'change') {
-      plan.value = customCode;
-      renderChips();
-    }
-    refreshSummary();
-  }
-  plan.addEventListener('change', () => {
-    notes.set(noteKey(), note.value);
-    customCode = plan.value;
-    const tpl = getTemplate(customCode);
-    customActions = [...tpl.actions];
-    note.value = notes.get(noteKey()) || '';
+  renderChips();
+
+  form.elements.plan.addEventListener('change', () => {
+    tempCode = form.elements.plan.value;
+    const tpl = getTemplate(tempCode);
+    tempActions = [...tpl.actions];
+    form.elements.freq.value = tpl.freq;
+    form.elements.duration.value = tpl.duration;
     renderChips();
-    refreshSummary();
   });
+
   chipBox.addEventListener('click', event => {
     const btn = event.target.closest('[data-toggle-action]');
     if (!btn) return;
     const code = btn.dataset.toggleAction;
-    if (customActions.includes(code)) {
-      if (customActions.length <= 1) return notify('至少保留一项训练内容');
-      customActions = customActions.filter(c => c !== code);
+    if (tempActions.includes(code)) {
+      if (tempActions.length <= 1) return notify('至少保留一项训练内容');
+      tempActions = tempActions.filter(c => c !== code);
     } else {
-      customActions = sortActionCodes([...customActions, code]);
+      tempActions = sortActionCodes([...tempActions, code]);
     }
     renderChips();
-    refreshSummary();
   });
-  note.addEventListener('input', refreshSummary);
-  buttons.forEach(b => b.addEventListener('click', () => applyMode(b.dataset.decision)));
-  applyMode('suggest');
+
+  sheet.querySelector('#sheet-reset-review').addEventListener('click', () => {
+    const s = reviewDraft.suggested;
+    tempCode = s.code;
+    tempActions = [...s.actions];
+    form.elements.plan.value = s.code;
+    form.elements.freq.value = s.freq;
+    form.elements.duration.value = s.duration;
+    renderChips();
+  });
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    syncReviewDraft({
+      code: tempCode,
+      actions: tempActions,
+      freq: form.elements.freq.value,
+      duration: form.elements.duration.value
+    });
+    sheet.close();
+  });
 }
 
 function planItemTitle(plan) {
@@ -3884,6 +3901,7 @@ if (state.currentPatientId === id) {
 }
 
 const actions = {
+  'edit-review': openEditReviewSheet,
   'plan-video': openVideoSheet,
   'plan-manual': openManualSheet,
   inbox() {
