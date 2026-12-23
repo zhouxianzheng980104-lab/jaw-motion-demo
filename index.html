@@ -1368,27 +1368,30 @@ details[open]>summary>.icon { transform:rotate(90deg); }
   background: #fff;
   box-shadow: 0 4px 16px #3a348808;
 }
-.plan-card-head {
+.plan-card-title-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
-.plan-card-date {
-  font-size: 12.5px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
 .plan-card-title {
-  margin-top: 6px;
-  font-size: 17px;
-  line-height: 1.4;
+  font-size: 17.5px;
+  line-height: 1.35;
   color: var(--ink);
 }
-.plan-card-sub {
-  margin-top: 3px;
-  font-size: 12.5px;
+.plan-meta-row {
+  margin-top: 5px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  font-size: 12px;
   color: var(--muted);
+}
+.plan-meta-row time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .plan-dose-bar {
   margin-top: 11px;
@@ -1511,41 +1514,68 @@ details[open]>summary>.icon { transform:rotate(90deg); }
 }
 .resource-btn.manual:hover { background: #e9e7ff; }
 
-.plan-list-box {
+.plan-accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.plan-accordion {
   border: 1px solid #e4e4f3;
-  border-radius: 16px;
+  border-radius: 18px;
   background: #fff;
+  box-shadow: 0 4px 14px #3a348808;
   overflow: hidden;
 }
-.plan-list-item {
-  width: 100%;
+.plan-accordion > summary {
+  cursor: pointer;
+  list-style: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   padding: 14px 15px;
-  text-align: left;
   background: #fff;
   transition: .14s ease;
 }
-.plan-list-item + .plan-list-item { border-top: 1px solid var(--border); }
-.plan-list-item:hover, .plan-list-item:active { background: #f8f8ff; }
-.plan-list-main { min-width: 0; flex: 1; }
-.plan-list-main strong {
+.plan-accordion > summary::-webkit-details-marker { display: none; }
+.plan-accordion > summary:hover { background: #fafaff; }
+.plan-accordion[open] > summary {
+  border-bottom: 1px solid #efeff8;
+  background: #fafaff;
+}
+.plan-accordion-head { min-width: 0; flex: 1; }
+.plan-accordion-head strong {
   display: block;
-  font-size: 15px;
+  font-size: 15.5px;
   line-height: 1.4;
   color: var(--ink);
   overflow-wrap: anywhere;
 }
-.plan-list-main small {
+.plan-accordion-head small {
   display: block;
   margin-top: 4px;
   font-size: 12.5px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-.plan-list-item .icon { width: 16px; height: 16px; color: #9a9bb5; flex: none; }
+.plan-accordion > summary .icon {
+  width: 17px;
+  height: 17px;
+  color: #8f91ac;
+  flex: none;
+  transform: rotate(90deg);
+  transition: transform .18s ease;
+}
+.plan-accordion[open] > summary .icon {
+  transform: rotate(-90deg);
+  color: var(--accent-dark);
+}
+.plan-accordion-body {
+  padding: 12px 15px 15px;
+}
+.plan-accordion-body .plan-dose-bar {
+  margin-top: 0;
+}
 
 /* 动作 / 视频 / 手册 弹窗样式 */
 .action-sheet { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
@@ -2178,7 +2208,7 @@ function measurementTime(item) {
 
 // Published examples remain attached to their own measurements.
 for (const [id, code, actionCodes, time, note] of [
-  ['M-01', 'B3', ['B', 'C', 'D'], '2026-12-01 10:30', '初期先练主动张口和左右侧向移动，复查时带上测量记录。'],
+  ['M-01', 'B2', ['B'], '2026-12-01 10:30', '术后早期以关节区热敷为主，暂不做张口训练。'],
   ['M-03', 'B3', ['B', 'C', 'D', 'E'], '2026-12-08 14:20', '请继续记录张口和左右侧移的变化，下次复查时一起看。']
 ]) {
   const record = state.records.find(r=>r.id===id);
@@ -2874,10 +2904,10 @@ function planItemTitle(plan) {
 }
 
 function visiblePlans() {
-  if (!state.signedIn || !['plan', 'plan-detail'].includes(state.page)) return [];
+  if (!state.signedIn || state.page !== 'plan') return [];
   const clinical = state.role === 'clinical';
   if (clinical ? !state.doctor.linked.has(state.patient) : state.role !== 'patient') return [];
-  const single = clinical || state.planFromResult || state.page === 'plan-detail';
+  const single = clinical || state.planFromResult;
   return recordsFor(clinical ? state.patient : activePatientId())
     .filter(r => r.plan && (!single || r.id === state.record))
     .sort((a, b) => b.date.localeCompare(a.date));
@@ -2910,7 +2940,18 @@ function planTaskRows(plan) {
   </div>`).join('');
 }
 
-function planCard({ id, date, plan }, { interactive = true } = {}) {
+function planTitleText(plan) {
+  return `${plan.code} · ${plan.title}`;
+}
+
+function planHeaderMeta(date, plan) {
+  return `<span class="plan-meta-row">
+    <span>${escapeText(plan.group)} · ${escapeText(plan.window)}</span>
+    <time datetime="${date.replace(' ', 'T')}">${date} 测量</time>
+  </span>`;
+}
+
+function planBodyHtml(id, plan, { interactive = true } = {}) {
   const hasVideo = Boolean(plan.includeVideo);
   const hasManual = plan.includeManual !== false;
   const resButtons = [];
@@ -2924,23 +2965,41 @@ function planCard({ id, date, plan }, { interactive = true } = {}) {
       ${icon('book')}<span>训练手册</span>
     </button>`);
   }
-  const titleText = planItemTitle(plan);
-  return `<article class="plan-card">
-    <div class="plan-card-head">
-      <time class="plan-card-date" datetime="${date.replace(' ', 'T')}">${date} 测量</time>
-      ${plan.archived ? pill('已归档') : ''}
-    </div>
-    <h2 class="plan-card-title">${escapeText(titleText)}</h2>
-    <p class="plan-card-sub">${escapeText(plan.group)} · ${escapeText(plan.window)}</p>
-    <div class="plan-dose-bar">
+  return `<div class="plan-dose-bar">
       <span>${escapeText(plan.freq)}</span>
       <span class="plan-dose-sep" aria-hidden="true"></span>
       <span>${escapeText(plan.duration)}</span>
     </div>
     <div class="plan-task-list">${planTaskRows(plan)}</div>
     ${plan.note ? `<div class="plan-doctor-note"><strong>${escapeText(plan.doctor || '随访')}医生建议</strong>${escapeText(plan.note)}</div>` : ''}
-    ${resButtons.length ? `<div class="plan-resources ${resButtons.length === 1 ? 'single' : ''}">${resButtons.join('')}</div>` : ''}
+    ${resButtons.length ? `<div class="plan-resources ${resButtons.length === 1 ? 'single' : ''}">${resButtons.join('')}</div>` : ''}`;
+}
+
+function planCard({ id, date, plan }, { interactive = true } = {}) {
+  return `<article class="plan-card">
+    <div class="plan-card-title-row">
+      <h2 class="plan-card-title">${escapeText(planTitleText(plan))}</h2>
+      ${plan.archived ? pill('已归档') : ''}
+    </div>
+    ${planHeaderMeta(date, plan)}
+    ${planBodyHtml(id, plan, { interactive })}
   </article>`;
+}
+
+function planAccordionItem({ id, date, plan }) {
+  return `<details class="plan-accordion">
+    <summary>
+      <span class="plan-accordion-head">
+        <span class="plan-card-title-row">
+          <strong>${escapeText(planTitleText(plan))}</strong>
+          ${plan.archived ? pill('已归档') : ''}
+        </span>
+        ${planHeaderMeta(date, plan)}
+      </span>
+      ${icon('next')}
+    </summary>
+    <div class="plan-accordion-body">${planBodyHtml(id, plan)}</div>
+  </details>`;
 }
 
 function planPage() {
@@ -2956,22 +3015,8 @@ function planPage() {
   }
   return {
     ...page,
-    body: `<div class="stack"><div class="plan-list-box">${entries.map(entry => `<button type="button" class="plan-list-item" data-action="plan-open" data-value="${entry.id}">
-      <span class="plan-list-main">
-        <strong>${escapeText(planItemTitle(entry.plan))}</strong>
-        <small>${entry.date} 测量${entry.plan.archived ? ' · 已归档' : ''}</small>
-      </span>
-      ${icon('next')}
-    </button>`).join('')}</div></div>`
+    body: `<div class="plan-accordion-list">${entries.map(planAccordionItem).join('')}</div>`
   };
-}
-
-function planDetailPage() {
-  const entries = visiblePlans();
-  if (!entries.length) {
-    return { title: '医生方案', back: 'plan', body: `<section class="empty-plan"><h2>${noPlan}</h2></section>` };
-  }
-  return { title: '方案详情', back: 'plan', body: `<div class="stack">${planCard(entries[0])}</div>` };
 }
 
 function stopSheetVideos() {
@@ -3067,7 +3112,7 @@ function openManualSheet(recordId) {
   }).join('');
   displaySheet('训练手册', `<div class="manual-sheet">
     <div class="manual-summary-box">
-      <strong>${escapeText(planItemTitle(plan))}</strong>
+      <strong>${escapeText(planTitleText(plan))}</strong>
       <p>${escapeText(plan.freq)} · ${escapeText(plan.duration)}${plan.heatWrap ? '（训练前后各热敷 5–10 分钟）' : ''}</p>
     </div>
     <div class="manual-items">${itemsHtml}</div>
@@ -3172,7 +3217,7 @@ function answerQuestion(query) {
     const plan = target?.plan;
     if (!plan) return noPlan;
     if (plan.archived) return '这次测量的方案已归档，请等待医生重新审核。';
-    return [`当前方案：${planItemTitle(plan)}（${plan.freq}，${plan.duration}）`, plan.note ? `医生建议：${plan.note}` : '', '可在底部「医生方案」查看图文手册和教学视频。'].filter(Boolean).join('\n');
+    return [`当前方案：${planTitleText(plan)}（${plan.freq}，${plan.duration}）`, `训练项目：${planItemTitle(plan)}`, plan.note ? `医生建议：${plan.note}` : '', '可在底部「医生方案」查看图文手册和教学视频。'].filter(Boolean).join('\n');
   }
   if (/上次|上一[次回条]|前一次|环比/.test(query)) {
     if (!previous) return '这是首条记录，还没有上一次数据可供对照。';
@@ -3474,7 +3519,7 @@ const pages = {
   home: () => state.role==='patient'?patientHome():clinicalHome(),
   inbox:inboxPage, talk:talkPage,
   capture: capturePage, processing: processingPage, result: resultPage, history: historyPage,
-  'patient-detail': patientDetail, review: reviewPage, plan: planPage, 'plan-detail': planDetailPage, faq: faqPage
+  'patient-detail': patientDetail, review: reviewPage, plan: planPage, faq: faqPage
 };
 
 function render(focus = false) {
@@ -3501,14 +3546,14 @@ function render(focus = false) {
   controls.hidden = !page.footer;
 
   const patientSide=state.role==='patient';
-  const showTabs=patientSide ? ['home','result','history','faq','plan','plan-detail'].includes(state.page)
+  const showTabs=patientSide ? ['home','result','history','faq','plan'].includes(state.page)
     : ['home','inbox'].includes(state.page);
   patientTabs.setAttribute('aria-label',patientSide?'患者端功能':'医护端功能');
   patientTabs.hidden=!showTabs;
   patientTabs.replaceChildren();
   if (showTabs) {
     const inMeasurement=state.page==='result'||(state.page==='plan' && state.planFromResult);
-    const tab=inMeasurement?(state.recordBack==='history'?'history':'home'):(state.page==='plan-detail'?'plan':state.page);
+    const tab=inMeasurement?(state.recordBack==='history'?'history':'home'):state.page;
     const tabs=patientSide
       ? [['home','scan','当前检测'],['history','clock','历史数据'],['faq','chat','在线咨询'],['plan','clipboard','医生方案']]
       : [['home','person','患者列表'],['inbox','mail','消息']];
@@ -3993,14 +4038,6 @@ if (state.currentPatientId === id) {
 }
 
 const actions = {
-  'plan-open'(id) {
-    if (!state.signedIn || state.role !== 'patient') return;
-    const selected = recordsFor(activePatientId()).find(r => r.id === id && r.plan);
-    if (!selected) return;
-    state.planFromResult = false;
-    state.record = selected.id;
-    go('plan-detail');
-  },
   'plan-video': openVideoSheet,
   'plan-manual': openManualSheet,
   'preview-review': openReviewPreviewSheet,
