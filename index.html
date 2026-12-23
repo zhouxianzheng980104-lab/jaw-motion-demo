@@ -1344,14 +1344,22 @@ details[open]>summary>.icon { transform:rotate(90deg); }
 }
 .plan-card-title-row {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 3px 10px;
 }
 .plan-card-title {
-  font-size: 17.5px;
+  font-size: 16.5px;
   line-height: 1.35;
   color: var(--ink);
+}
+.plan-title-dose {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-dark);
 }
 .plan-meta-row {
   margin-top: 5px;
@@ -1367,100 +1375,20 @@ details[open]>summary>.icon { transform:rotate(90deg); }
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.plan-dose-bar {
-  margin-top: 11px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  padding: 8px 12px;
-  border-radius: 11px;
-  background: #f5f5ff;
-  border: 1px solid #e8e6fa;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--accent-dark);
-}
-.plan-dose-sep {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #b5afea;
-}
 .plan-goal {
-  margin-top: 8px;
-  font-size: 12.5px;
+  margin-top: 10px;
+  font-size: 13px;
   line-height: 1.55;
-  color: #5a5e78;
+  color: #555972;
 }
 .plan-goal strong {
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 650;
   margin-right: 4px;
 }
-
-.plan-tips-box {
-  margin-top: 10px;
-  padding: 9px 11px;
-  border-radius: 12px;
-  background: #faf9f5;
-  border: 1px solid #ece7d8;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: #59554a;
-}
-.plan-tips-box strong {
-  color: #7c5619;
-  font-weight: 700;
-  margin-right: 4px;
-}
-.plan-alert-box {
-  margin-top: 8px;
-  padding: 9px 11px;
-  border-radius: 12px;
-  background: #fff5f6;
-  border: 1px solid #f4cad0;
-  border-left: 3px solid #d43849;
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: #8f2330;
-}
-.plan-alert-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 3px;
-}
-.plan-alert-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #b82334;
-}
-.plan-alert-title .icon { width: 14px; height: 14px; flex: none; }
-.plan-alert-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 1px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #b82334;
-  white-space: nowrap;
-  padding: 2px 6px;
-  border-radius: 7px;
-  background: #fde3e6;
-}
-.plan-alert-link:hover { background: #fad3d8; }
-.plan-alert-link .icon { width: 13px; height: 13px; }
 
 .plan-task-list {
-  margin-top: 11px;
+  margin-top: 10px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1507,22 +1435,46 @@ details[open]>summary>.icon { transform:rotate(90deg); }
   white-space: nowrap;
 }
 
-.plan-doctor-note {
-  margin-top: 12px;
-  padding: 10px 12px;
+.plan-info-block {
+  margin-top: 11px;
+  padding: 11px 12px;
   border-radius: 12px;
-  background: #f9f9fd;
-  border-left: 3px solid var(--accent);
-  font-size: 13.5px;
-  line-height: 1.55;
+  background: #f7f7fb;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4f536c;
+}
+.plan-info-block + .plan-info-block {
+  margin-top: 8px;
+}
+.plan-info-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.plan-info-label {
+  font-size: 12.5px;
+  font-weight: 700;
   color: var(--ink);
 }
-.plan-doctor-note strong {
-  display: block;
-  font-size: 12px;
-  color: var(--accent-dark);
-  margin-bottom: 2px;
+.plan-info-divider {
+  margin: 9px 0;
+  border: 0;
+  border-top: 1px solid #e9e9f3;
 }
+.plan-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--accent-dark);
+  white-space: nowrap;
+}
+.plan-contact-link:hover { text-decoration: underline; }
+.plan-contact-link .icon { width: 13px; height: 13px; }
 
 .plan-resources {
   margin-top: 13px;
@@ -1618,7 +1570,7 @@ details[open]>summary>.icon { transform:rotate(90deg); }
 .plan-accordion-body {
   padding: 12px 15px 15px;
 }
-.plan-accordion-body .plan-dose-bar {
+.plan-accordion-body .plan-goal {
   margin-top: 0;
 }
 
@@ -2918,7 +2870,6 @@ function planHeaderMeta(date, plan) {
 function planBodyHtml(id, plan, { interactive = true } = {}) {
   const tpl = getTemplate(plan.code);
   const goal = plan.goal || tpl.goal;
-  const dontDo = plan.dontDo || tpl.dontDo;
   const caution = plan.caution || tpl.caution;
   const warning = plan.warning || tpl.warning;
   const canConsultDoctor = interactive && state.role === 'patient' && Boolean(assignedDoctor(activePatientId()));
@@ -2935,25 +2886,15 @@ function planBodyHtml(id, plan, { interactive = true } = {}) {
       ${icon('book')}<span>训练手册</span>
     </button>`);
   }
-  return `<div class="plan-dose-bar">
-      <span>${escapeText(plan.freq)}</span>
-      <span class="plan-dose-sep" aria-hidden="true"></span>
-      <span>${escapeText(plan.duration)}</span>
-    </div>
-    ${goal ? `<p class="plan-goal"><strong>阶段目标：</strong>${escapeText(goal)}</p>` : ''}
+  const noticeBlock = (caution || warning) ? `<div class="plan-info-block">
+    ${caution ? `<div><div class="plan-info-head"><span class="plan-info-label">要注意</span></div><p>${escapeText(caution)}</p></div>` : ''}
+    ${(caution && warning) ? '<hr class="plan-info-divider">' : ''}
+    ${warning ? `<div><div class="plan-info-head"><span class="plan-info-label">出现以下情况请暂停并及时就医</span>${canConsultDoctor ? `<button type="button" class="plan-contact-link" data-action="consult-doctor">联系医生${icon('next')}</button>` : ''}</div><p>${escapeText(warning)}</p></div>` : ''}
+  </div>` : '';
+  return `${goal ? `<p class="plan-goal"><strong>阶段目标：</strong>${escapeText(goal)}</p>` : ''}
     <div class="plan-task-list">${planTaskRows(plan)}</div>
-    ${plan.note ? `<div class="plan-doctor-note"><strong>${escapeText(plan.doctor || '随访')}医生建议</strong>${escapeText(plan.note)}</div>` : ''}
-    ${(dontDo || caution) ? `<div class="plan-tips-box">
-      ${dontDo ? `<p><strong>本阶段不做：</strong>${escapeText(dontDo)}</p>` : ''}
-      ${caution ? `<p><strong>要注意：</strong>${escapeText(caution)}</p>` : ''}
-    </div>` : ''}
-    ${warning ? `<div class="plan-alert-box">
-      <div class="plan-alert-head">
-        <span class="plan-alert-title">${icon('alert')}出现以下情况请暂停并联系医护</span>
-        ${canConsultDoctor ? `<button type="button" class="plan-alert-link" data-action="consult-doctor">联系医生${icon('next')}</button>` : ''}
-      </div>
-      <p>${escapeText(warning)}</p>
-    </div>` : ''}
+    ${plan.note ? `<div class="plan-info-block"><div class="plan-info-head"><span class="plan-info-label">${escapeText(plan.doctor || '随访')}医生建议</span></div><p>${escapeText(plan.note)}</p></div>` : ''}
+    ${noticeBlock}
     ${resButtons.length ? `<div class="plan-resources ${resButtons.length === 1 ? 'single' : ''}">${resButtons.join('')}</div>` : ''}`;
 }
 
@@ -2963,6 +2904,7 @@ function planCard({ id, date, plan }, { interactive = true } = {}) {
       <h2 class="plan-card-title">${escapeText(planTitleText(plan))}</h2>
       ${plan.archived ? pill('已归档') : ''}
     </div>
+    <span class="plan-title-dose">${escapeText(plan.freq)} · ${escapeText(plan.duration)}</span>
     ${planHeaderMeta(date, plan)}
     ${planBodyHtml(id, plan, { interactive })}
   </article>`;
@@ -2976,6 +2918,7 @@ function planAccordionItem({ id, date, plan }) {
           <strong>${escapeText(planTitleText(plan))}</strong>
           ${plan.archived ? pill('已归档') : ''}
         </span>
+        <span class="plan-title-dose">${escapeText(plan.freq)} · ${escapeText(plan.duration)}</span>
         ${planHeaderMeta(date, plan)}
       </span>
       ${icon('next')}
