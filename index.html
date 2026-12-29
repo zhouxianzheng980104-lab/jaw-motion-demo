@@ -304,6 +304,92 @@ img, svg { display: block; }
 .cta-pill:hover { background: #f6f6ff; }
 .cta-pill:active { transform: scale(0.99); }
 
+.chew-cta {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 18px;
+  padding: 22px 20px 20px; border-radius: 20px;
+  background: linear-gradient(124deg, #eef2ff 0%, #f5f1ff 52%, #fdeef7 100%);
+  border: 1px solid #dfe2fa; box-shadow: 0 8px 20px rgba(90, 92, 230, 0.09);
+}
+.chew-cta::before, .chew-cta::after {
+  content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+  border: 1px solid rgba(90, 92, 230, 0.12);
+}
+.chew-cta::before { width: 210px; height: 210px; right: -82px; top: -78px; background: rgba(255, 133, 196, 0.08); }
+.chew-cta::after { width: 156px; height: 156px; right: -56px; top: -52px; }
+.chew-cta > * { position: relative; z-index: 1; }
+.chew-cta-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.chew-icon-box {
+  width: 50px; height: 50px; border-radius: 15px; background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e4e6fb; box-shadow: 0 3px 10px rgba(90, 92, 230, 0.1);
+  display: grid; place-items: center; flex: none;
+}
+.chew-icon-box svg { width: 34px; height: 28px; }
+.chew-cta h2 { font-size: 18px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+.chew-cta p { font-size: 13px; color: #5b5e73; margin-top: 4px; }
+.chew-cta-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  width: 100%; min-height: 44px; padding: 0 18px; border-radius: 999px;
+  background: var(--accent-grad); color: #fff; font-size: 15px; font-weight: 700;
+  box-shadow: 0 5px 14px rgba(90, 92, 230, 0.24); transition: filter .14s ease, transform .12s ease;
+}
+.chew-cta-btn .icon { width: 17px; height: 17px; }
+.chew-cta-btn:hover { filter: brightness(1.04); }
+.chew-cta-btn:active { transform: scale(0.99); }
+.detail-project-tabs { padding-top: 2px; }
+
+/* Chewing Efficiency Capture & Result */
+.chew-upload-list { display: flex; flex-direction: column; gap: 18px; }
+.chew-slot-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.chew-slot-box {
+  position: relative; width: 100%; height: 188px; border-radius: 16px;
+  border: 1.5px dashed #8a95e8; background: #f8f9ff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  color: #5b78c7; font-size: 13.5px; font-weight: 500; overflow: hidden; transition: border-color .15s ease, background .15s ease;
+}
+.chew-slot-box:hover { border-color: var(--accent); background: #f2f4ff; }
+.chew-slot-box.has-photo { border-style: dashed; border-color: #9ba4eb; background: #fbfcff; padding: 8px; }
+.chew-slot-box img { max-width: 100%; max-height: 100%; width: auto; height: 100%; object-fit: contain; border-radius: 10px; }
+.chew-plus-circle {
+  width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #4b84ea, #5a5ce6);
+  color: #fff; display: grid; place-items: center; box-shadow: 0 4px 10px rgba(90, 92, 230, 0.24);
+}
+.chew-plus-circle .icon { width: 22px; height: 22px; stroke-width: 2.3; }
+.chew-slot-label { font-size: 15px; font-weight: 700; color: var(--ink); }
+.chew-action-menu { display: flex; flex-direction: column; margin: -6px -20px -10px; }
+.chew-action-btn {
+  width: 100%; min-height: 52px; padding: 12px 20px; text-align: center;
+  font-size: 16px; font-weight: 500; color: var(--ink); background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.chew-action-btn:first-child { border-top: 0; }
+.chew-action-btn:hover { background: var(--fill-extra); }
+.chew-action-btn.cancel { border-top: 8px solid var(--fill-lighter); color: var(--muted); font-weight: 600; }
+.chew-score-card {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+  padding: 24px 20px 22px; border-radius: 16px; background: var(--fill-extra);
+}
+.chew-score-label { font-size: 14px; font-weight: 500; color: var(--muted); }
+.chew-score-value { font-size: 38px; line-height: 1.15; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.chew-score-desc { font-size: 13.5px; line-height: 1.65; color: var(--accent); max-width: 300px; }
+.chew-composite-card {
+  padding: 10px; border-radius: 16px; background: var(--fill-extra); border: 1px solid var(--border);
+}
+.chew-composite-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border-radius: 12px;
+  overflow: hidden; background: #e8eaf2;
+}
+.chew-composite-half {
+  position: relative; aspect-ratio: 3 / 4; background: #fff; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.chew-composite-half img { width: 100%; height: 100%; object-fit: cover; }
+.chew-roi-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.chew-side-tag {
+  position: absolute; left: 8px; bottom: 8px; padding: 2px 7px; border-radius: 999px;
+  background: rgba(39, 38, 45, 0.56); color: #fff; font-size: 10.5px; font-weight: 600;
+}
+
 .contact-doc-card {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 13px 14px; border-radius: 14px; background: var(--surface);
@@ -814,6 +900,7 @@ dialog .sheet-buttons .button { flex: 1; }
     <nav id="patient-tabs" class="patient-tabs" aria-label="患者端功能" hidden></nav>
   </div>
   <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp" hidden>
+  <input id="chew-photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp" hidden>
   <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
   <div id="notice" class="notice" role="status"></div>
   <script>
@@ -876,6 +963,49 @@ const samplePath = index => window.prototypePhotos?.[index] || `assets/pose-${in
 // Both lateral samples face screen-right. Mirror the left one for a selfie-style demonstration.
 const samplePhoto = index => ({src: samplePath(index), sample: true, mirrored: index===2});
 const demoPhotos = () => poses.map((_, index) => samplePhoto(index));
+const gumBadgeSvg = () => `<svg viewBox="0 0 40 32" fill="none" aria-hidden="true">
+  <path d="M16.5 4.2C22.4 3.4 26.8 8.3 25.8 15.1C24.9 21.3 20.6 27.2 14.3 27.6C7.8 28 3.2 22.8 3.8 15.7C4.4 9.2 10.1 5 16.5 4.2Z" fill="#99B7FF"/>
+  <path d="M27.4 5.6C32.2 5.4 36.4 10.1 36.2 16.2C36 22.5 31.8 27.5 26 27.4C20.5 27.3 16.8 22.2 17.5 15.8C18.1 10.1 22.4 5.8 27.4 5.6Z" fill="#FF85C4" fill-opacity="0.92"/>
+  <circle cx="12.5" cy="14" r="1.4" fill="#27262d"/><circle cx="16.5" cy="14" r="1.4" fill="#27262d"/>
+  <path d="M12.3 17.4C13.4 18.8 15.6 18.8 16.7 17.4" stroke="#27262d" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="25.2" cy="14.5" r="1.4" fill="#27262d"/><circle cx="29.4" cy="14.5" r="1.4" fill="#27262d"/>
+  <path d="M25.6 17.8C26.6 18.9 28.2 18.9 29.1 17.8" stroke="#27262d" stroke-width="1.5" stroke-linecap="round"/>
+</svg>`;
+function demoGumPhoto(side = 0, mix = 0.4) {
+  const isBack = side === 1;
+  const blend = Math.max(0.15, Math.min(0.85, 1 - mix));
+  const purpleOpacity = (0.28 + blend * 0.46).toFixed(2);
+  const pathA = isBack
+    ? 'M68 106 C56 64 98 42 142 54 C184 65 206 108 192 162 C178 214 134 252 88 238 C46 226 42 164 68 106 Z'
+    : 'M62 114 C54 68 92 44 136 52 C180 60 202 104 194 156 C186 212 140 250 94 242 C52 234 40 176 62 114 Z';
+  const swirl1 = isBack
+    ? 'M82 96 C110 74 156 84 166 118 C174 146 142 166 116 154 C90 142 64 112 82 96 Z'
+    : 'M78 104 C102 72 152 76 170 112 C184 140 156 174 124 164 C96 156 64 126 78 104 Z';
+  const swirl2 = isBack
+    ? 'M84 162 C112 146 164 158 168 190 C172 216 132 234 98 220 C72 210 64 176 84 162 Z'
+    : 'M76 156 C106 138 158 150 172 184 C182 212 142 232 102 224 C74 218 58 172 76 156 Z';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5f6fa"/><stop offset="100%" stop-color="#eceef5"/></linearGradient>
+      <linearGradient id="gum" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7ca4f7"/><stop offset="52%" stop-color="#c384e6"/><stop offset="100%" stop-color="#f478b8"/></linearGradient>
+    </defs>
+    <rect width="240" height="300" fill="url(#bg)"/>
+    <ellipse cx="122" cy="154" rx="76" ry="96" fill="#000" opacity="0.06"/>
+    <path d="${pathA}" fill="url(#gum)"/>
+    <path d="${swirl1}" fill="#6e97f5" opacity="${(0.85 - blend * 0.35).toFixed(2)}"/>
+    <path d="${swirl2}" fill="#f272b6" opacity="${(0.85 - blend * 0.35).toFixed(2)}"/>
+    <ellipse cx="${isBack ? 128 : 114}" cy="${isBack ? 148 : 140}" rx="42" ry="26" transform="rotate(${isBack ? -24 : 20} 120 145)" fill="#b47be0" opacity="${purpleOpacity}"/>
+    <ellipse cx="${isBack ? 104 : 138}" cy="${isBack ? 182 : 176}" rx="28" ry="18" transform="rotate(${isBack ? 18 : -16} 120 180)" fill="#8ca8f2" opacity="0.55"/>
+    <ellipse cx="${isBack ? 140 : 102}" cy="${isBack ? 106 : 116}" rx="22" ry="13" transform="rotate(${isBack ? -12 : 28} 120 112)" fill="#f796c9" opacity="0.62"/>
+  </svg>`;
+  return { src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg), sample: true };
+}
+const seedChewRecords = [
+  { id: 'C-03', patient: 'P-0123', date: '2026-12-11 11:10', score: 0.3951, photos: [demoGumPhoto(0, 0.3951), demoGumPhoto(1, 0.3951)] },
+  { id: 'C-02', patient: 'P-0123', date: '2026-12-08 10:32', score: 0.4680, photos: [demoGumPhoto(0, 0.4680), demoGumPhoto(1, 0.4680)] },
+  { id: 'C-01', patient: 'P-0123', date: '2026-12-01 09:28', score: 0.5924, photos: [demoGumPhoto(0, 0.5924), demoGumPhoto(1, 0.5924)] },
+  { id: 'C-04', patient: 'P-0128', date: '2026-12-10 16:38', score: 0.3420, photos: [demoGumPhoto(0, 0.3420), demoGumPhoto(1, 0.3420)] }
+];
 const seedRecords = [
   {id: 'M-04', patient: 'P-0123', date: '2026-12-11 11:03', values: [24.13, 2.52, 8.90]},
   {id: 'M-03', patient: 'P-0123', date: '2026-12-08 10:25', values: [22.40, 2.41, 8.20]},
@@ -1221,6 +1351,9 @@ const state = {
   patientSignedIn: false, clinicalSignedIn: false,
   currentPatientId: null,
   records: [...seedRecords],
+  chewRecords: [...seedChewRecords],
+  chewPhotos: [null, null], chewRecord: null, chewBack: 'home', pendingChewSide: 0,
+  historyTab: 'jaw', detailTab: 'jaw', chewChartSelected: null,
   patient: 'P-0123', record: null, photos: Array(4).fill(null), activePose: 0,
   resultMode: 'original', activeMetric: 0, chartSelected: null, clinicalFilter: 'all',
   doctor: doctors[0], search: '', thread: null,
@@ -1314,6 +1447,7 @@ const controls = document.querySelector('#controls');
 const patientTabs = document.querySelector('#patient-tabs');
 const sheet = document.querySelector('#sheet');
 const photoInput = document.querySelector('#photo-input');
+const chewPhotoInput = document.querySelector('#chew-photo-input');
 const notice = document.querySelector('#notice');
 const icon = name => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
 const button = (label, action, {className = 'button secondary', value, glyph, disabled = false} = {}) =>
@@ -1322,8 +1456,10 @@ const pill = (label, tone = '') => `<span class="pill ${tone}">${label}</span>`;
 const heading = title => `<h2 class="section-title">${title}</h2>`;
 const chevIcon = () => `<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons.next}</svg>`;
 const photoCount = () => state.photos.filter(Boolean).length;
+const chewPhotoCount = () => state.chewPhotos.filter(Boolean).length;
 const patient = id => patients.find(item => item.id === id);
 const recordsFor = id => state.records.filter(record => record.patient === id);
+const chewRecordsFor = id => state.chewRecords.filter(record => record.patient === id);
 
 // Records are newest first. Each publication belongs to one measurement.
 const latestPublished = id => recordsFor(id).find(r=>r.plan && !r.plan.archived);
@@ -1402,7 +1538,7 @@ function recordRow(record, { clinical = false, selected = false, action = 'recor
   const badgeHtml = isPendingReview
     ? pill('待审核', 'warn')
     : record.plan
-      ? pill(record.plan.archived ? '已归档' : '有方案', record.plan.archived ? '' : 'good')
+      ? pill('有方案', 'good')
       : '';
   return `<button type="button" class="record-card${selected ? ' selected' : ''}" data-action="${action}" data-value="${record.id}">
     <div class="record-card-top">
@@ -1481,7 +1617,7 @@ function schemeSummaryCard(entry, { isLatest = false } = {}) {
       <span class="scheme-title-row">
         ${pill(escapeText(plan.code), 'accent')}
         <strong>${escapeText(plan.title)}</strong>
-        ${isLatest ? pill('最新', 'accent round') : plan.archived ? pill('已归档') : ''}
+        ${isLatest ? pill('最新', 'accent round') : ''}
       </span>
       <span class="scheme-dose">${escapeText(plan.freq)} · ${escapeText(plan.duration)}</span>
       <span class="scheme-meta">${escapeText(plan.group)} · ${escapeText(plan.window)} · 共 ${stepCount} 步</span>
@@ -1495,11 +1631,8 @@ function patientHome() {
   const pat = patient(pid);
   const doctor = assignedDoctor(pid);
   const draft = photoCount();
-  const latest = recordsFor(pid)[0];
-  const currentPlanEntry = latestPublished(pid);
+  const chewDraft = chewPhotoCount();
   const docUnread = unread(pid);
-  const fb = latest ? feedbackFor(latest) : null;
-  const dotTone = fb ? (fb.tone === 'review' ? 'warn' : fb.tone === 'good' ? '' : 'neutral') : '';
   return {
     heroNav: { title: '颌位测量助手', subtitle: '颌位运动轨迹分析', account: pat ? pat.name : '患者' },
     body: `<div class="stack">
@@ -1513,6 +1646,16 @@ function patientHome() {
         </div>
         <button type="button" class="cta-pill" data-action="capture">${icon('camera')}${draft ? '继续检测' : '开始检测'}</button>
       </section>
+      <section class="chew-cta">
+        <div class="chew-cta-left">
+          <span class="chew-icon-box">${gumBadgeSvg()}</span>
+          <div>
+            <h2>咀嚼效率分析</h2>
+            <p>${chewDraft ? `已拍摄 ${chewDraft} / 2 面，点击继续完成` : '拍摄双色口香糖正反面，自动分析咀嚼效率'}</p>
+          </div>
+        </div>
+        <button type="button" class="chew-cta-btn" data-action="chew-capture">${icon('camera')}${chewDraft ? '继续检测' : '开始检测'}</button>
+      </section>
       ${doctor ? `<section class="contact-doc-card">
         <div class="contact-doc-left">
           <span class="doc-msg-icon">${icon('chat')}${badge(docUnread)}</span>
@@ -1523,18 +1666,6 @@ function patientHome() {
         </div>
         <button type="button" class="soft-pill-btn" data-action="consult-doctor">发消息</button>
       </section>` : '<div class="empty-box">暂未关联随访医生，待医护端关联后可在线沟通</div>'}
-      <section class="stack" style="gap:10px">
-        <div class="section-head">${heading('最近结果')}<button type="button" class="text-button" data-action="history">历史记录${icon('next')}</button></div>
-        ${latest ? `<button class="result-highlight" type="button" data-action="record" data-value="${latest.id}">
-          <div class="row"><span class="result-highlight-time">${escapeText(latest.date)}</span>${chevIcon()}</div>
-          ${stats(latest.values)}
-          ${fb ? `<div class="status-line"><span class="status-dot ${dotTone}"></span><span>${escapeText(fb.title)}</span></div>` : ''}
-        </button>` : '<div class="empty-box">暂无测量记录，点击上方「开始检测」完成首次测量</div>'}
-      </section>
-      <section class="stack" style="gap:10px">
-        <div class="section-head">${heading('当前方案')}<button type="button" class="text-button" data-action="plan">全部方案${icon('next')}</button></div>
-        ${currentPlanEntry ? schemeSummaryCard(currentPlanEntry, { isLatest: true }) : `<div class="empty-box">${noPlan}</div>`}
-      </section>
     </div>`
   };
 }
@@ -1787,16 +1918,282 @@ function chartPanel(id, mode = 'bar') {
   </section>`;
 }
 
+function chewCapturePage() {
+  const count = chewPhotoCount();
+  const sides = [
+    { label: '正面', hint: '请拍摄/上传口香糖正面' },
+    { label: '反面', hint: '请拍摄/上传口香糖反面' }
+  ];
+  return {
+    title: '咀嚼效率分析',
+    back: 'home',
+    body: `<div class="stack">
+      <div class="section-head">
+        ${heading('拍摄口香糖正反面')}
+        ${count > 0 ? '<button type="button" class="capture-clear-btn" data-action="clear-chew">清空重拍</button>' : '<span class="section-meta">0/2 待拍摄</span>'}
+      </div>
+      <div class="chew-upload-list">
+        ${sides.map((side, idx) => {
+          const photo = state.chewPhotos[idx];
+          return `<div class="chew-slot-item">
+            <button type="button" class="chew-slot-box${photo ? ' has-photo' : ''}" data-action="pick-chew-side" data-value="${idx}" aria-label="${photo ? '更换' : '上传'}口香糖${side.label}照片">
+              ${photo
+                ? `<img src="${photo.src}" alt="口香糖${side.label}"><span class="shot-check" aria-hidden="true">${icon('check')}</span>`
+                : `<span class="chew-plus-circle">${icon('add')}</span><span>${side.hint}</span>`}
+            </button>
+            <span class="chew-slot-label">${side.label}</span>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`,
+    footer: button('查看结果', 'submit-chew', { className: 'button primary', disabled: count !== 2 })
+  };
+}
+
+function chewProcessingPage() {
+  return {
+    title: '分析结果',
+    body: `<div class="skeleton-page" role="status" aria-label="正在分析咀嚼效率">
+      <div class="skeleton-head"><span class="skel skel-title"></span><span class="skel skel-sub"></span></div>
+      <span class="skel skel-metrics" style="height:142px"></span>
+      <span class="skel skel-sec"></span>
+      <span class="skel skel-photo" style="height:210px"></span>
+      <p class="skel-status">正在分析咀嚼效率…</p>
+    </div>`
+  };
+}
+
+function chewRoiSvg(side) {
+  const path = side === 1
+    ? 'M68 106 C56 64 98 42 142 54 C184 65 206 108 192 162 C178 214 134 252 88 238 C46 226 42 164 68 106 Z'
+    : 'M62 114 C54 68 92 44 136 52 C180 60 202 104 194 156 C186 212 140 250 94 242 C52 234 40 176 62 114 Z';
+  return `<svg class="chew-roi-svg" viewBox="0 0 240 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="${path}" fill="none" stroke="#efe32b" stroke-width="3" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+function chewResultPage() {
+  const isClinical = state.role === 'clinical';
+  const ownerId = isClinical ? state.patient : activePatientId();
+  const rec = state.chewRecords.find(r => r.id === state.chewRecord) || chewRecordsFor(ownerId)[0];
+  const pat = rec ? patient(rec.patient) : null;
+  if (!rec) return { title: '分析结果', back: isClinical ? 'patient-detail' : 'home', body: '<div class="empty-box">暂无咀嚼效率分析记录</div>' };
+  return {
+    title: '分析结果',
+    back: isClinical ? 'patient-detail' : (state.chewBack || 'home'),
+    body: `<div class="stack">
+      <div class="result-head">
+        <div><h2>${isClinical && pat ? `${escapeText(pat.name)} · ` : ''}咀嚼效率分析结果</h2><time>${escapeText(rec.date)}</time></div>
+      </div>
+      <section class="chew-score-card">
+        <span class="chew-score-label">Ch0 St. Dev.</span>
+        <strong class="chew-score-value">${rec.score.toFixed(4)}</strong>
+        <p class="chew-score-desc">该值范围在 0 ~ 1。该值越接近 1，咀嚼效率越低；而该值越接近 0，咀嚼效率越高。</p>
+      </section>
+      <section class="stack" style="gap:10px">
+        ${heading('图像')}
+        <div class="chew-composite-card">
+          <div class="chew-composite-grid">
+            <div class="chew-composite-half">
+              <img src="${rec.photos[0].src}" alt="口香糖正面分析图">
+              ${chewRoiSvg(0)}
+              <span class="chew-side-tag">正面</span>
+            </div>
+            <div class="chew-composite-half">
+              <img src="${rec.photos[1].src}" alt="口香糖反面分析图">
+              ${chewRoiSvg(1)}
+              <span class="chew-side-tag">反面</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>`,
+    footer: isClinical
+      ? button('导出本次数据', 'export-chew-one', { className: 'button primary', glyph: 'download', value: rec.id })
+      : button('返回首页', 'home', { className: 'button primary' })
+  };
+}
+
+function openChewActionSheet(side) {
+  state.pendingChewSide = side;
+  const label = side === 0 ? '正面' : '反面';
+  displaySheet(`上传口香糖${label}`, `<div class="chew-action-menu">
+    <button type="button" class="chew-action-btn" data-action="chew-demo-snap">拍摄</button>
+    <button type="button" class="chew-action-btn" data-action="chew-pick-file">从手机相册选择</button>
+    <button type="button" class="chew-action-btn cancel" data-action="close-sheet">取消</button>
+  </div>`);
+}
+
+function setChewPhoto(side, photo) {
+  const prev = state.chewPhotos[side];
+  if (prev && !prev.sample) URL.revokeObjectURL(prev.src);
+  state.chewPhotos[side] = photo;
+  if (sheet.open) sheet.close();
+  render();
+}
+
+async function computeChewScore(photos) {
+  if (photos.every(p => p.sample)) {
+    const base = 0.365 + (state.chewRecords.length % 5) * 0.0112;
+    return Number(Math.min(0.85, Math.max(0.18, base)).toFixed(4));
+  }
+  try {
+    let sumStd = 0;
+    for (const p of photos) {
+      const img = new Image();
+      img.src = p.src;
+      await img.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = 48; canvas.height = 48;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, 48, 48);
+      const data = ctx.getImageData(8, 8, 32, 32).data;
+      const vals = [];
+      for (let i = 0; i < data.length; i += 4) {
+        vals.push((data[i] - data[i + 2]) / 255);
+      }
+      const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+      const variance = vals.reduce((a, v) => a + (v - mean) ** 2, 0) / vals.length;
+      sumStd += Math.sqrt(variance);
+    }
+    const raw = Math.min(0.88, Math.max(0.16, 0.14 + (sumStd / photos.length) * 1.45));
+    return Number(raw.toFixed(4));
+  } catch {
+    return 0.3951;
+  }
+}
+
+async function submitChew() {
+  if (state.page !== 'chew-capture' || chewPhotoCount() !== 2) return;
+  const photos = [...state.chewPhotos];
+  const score = await computeChewScore(photos);
+  const rec = {
+    id: `C-${Date.now()}`,
+    patient: activePatientId(),
+    date: localTime().replace('T', ' '),
+    score,
+    photos
+  };
+  state.chewPhotos = [null, null];
+  state.chewRecords.unshift(rec);
+  state.chewRecord = rec.id;
+  state.chewBack = 'home';
+  go('chew-processing');
+  setTimeout(() => {
+    if (state.page === 'chew-processing' && state.chewRecord === rec.id) {
+      go('chew-result');
+    }
+  }, 700);
+}
+
+function chewChartPanel(id, mode = 'bar') {
+  const items = chewRecordsFor(id).slice(0, 6).reverse();
+  if (!items.length) return '';
+  const values = items.map(item => item.score);
+  const sel = state.chewChartSelected !== null && state.chewChartSelected < items.length ? state.chewChartSelected : items.length - 1;
+  const minimum = 0;
+  const maximum = 1;
+  const points = values.map((value, index) => ({
+    x: values.length === 1 ? 185 : 44 + index * 276 / (values.length - 1),
+    y: 102 - (value - minimum) * 78 / (maximum - minimum)
+  }));
+  const grid = [0, 1, 2].map(index => {
+    const y = 24 + 39 * index;
+    const label = (1 - index * 0.5).toFixed(1);
+    return `<line class="gridline" x1="36" x2="328" y1="${y}" y2="${y}"/><text x="28" y="${y + 4}" text-anchor="end">${label}</text>`;
+  }).join('');
+  const areaPath = points.length > 1
+    ? `M ${points[0].x} 106 L ${points.map(p => `${p.x} ${p.y}`).join(' L ')} L ${points.at(-1).x} 106 Z`
+    : '';
+  const selItem = items[sel];
+  const selDate = selItem.date.slice(5, 10);
+  const selVal = values[sel].toFixed(4);
+  const gradId = `chewGrad-${mode}`;
+  const chartSvg = `<div class="chart-wrap">
+    ${mode === 'tooltip' ? `<span class="chart-tooltip-pill">${selDate} · ${selVal}</span>` : ''}
+    <svg class="chart" viewBox="0 0 340 132" role="img" aria-label="咀嚼效率趋势">
+      <defs>
+        <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5a5ce6" stop-opacity="0.18"/>
+          <stop offset="100%" stop-color="#5a5ce6" stop-opacity="0.01"/>
+        </linearGradient>
+      </defs>
+      ${grid}
+      ${areaPath ? `<path d="${areaPath}" fill="url(#${gradId})"/>` : ''}
+      ${points.length > 1 ? `<polyline fill="none" stroke="#5a5ce6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="${points.map(p => `${p.x},${p.y}`).join(' ')}"/>` : ''}
+      ${points.map((point, index) => {
+        const active = index === sel;
+        return `<g class="pt-hit" data-action="chew-chart-point" data-value="${index}">
+          ${active ? `<circle cx="${point.x}" cy="${point.y}" r="9" fill="#5a5ce6" fill-opacity="0.16"/>` : ''}
+          <circle cx="${point.x}" cy="${point.y}" r="${active ? 5 : 4}" fill="${active ? '#5a5ce6' : '#fff'}" stroke="#5a5ce6" stroke-width="2.2"/>
+          <circle cx="${point.x}" cy="${point.y}" r="14" fill="transparent"/>
+          <text x="${point.x}" y="124" text-anchor="middle" class="${active ? 'active-label' : ''}">${items[index].date.slice(5, 10)}</text>
+        </g>`;
+      }).join('')}
+    </svg>
+  </div>`;
+
+  if (mode === 'tooltip') {
+    return `<section class="stack" style="gap:10px">
+      <div class="section-head">${heading('咀嚼效率趋势')}<span class="section-meta">Ch0 St. Dev. · 越低越好</span></div>
+      <div class="trend-card">${chartSvg}</div>
+    </section>`;
+  }
+
+  return `<section class="trend-card">
+    <div class="section-head">${heading('咀嚼效率趋势')}<span class="section-meta">越接近 0 越好</span></div>
+    <div class="trend-readout">
+      <span class="tr-date">选中日期：<strong>${selDate}</strong></span>
+      <span class="tr-val">Ch0 St. Dev. ${selVal}</span>
+    </div>
+    ${chartSvg}
+  </section>`;
+}
+
+function chewRecordRow(rec) {
+  const [datePart, timePart = ''] = rec.date.split(' ');
+  return `<button type="button" class="record-card" data-action="open-chew-record" data-value="${rec.id}">
+    <div class="record-card-top">
+      <span class="record-datetime"><strong>${escapeText(datePart)}</strong><span>${escapeText(timePart)}</span></span>
+      <span class="record-right">${chevIcon()}</span>
+    </div>
+    <span class="record-summary">Ch0 St. Dev. <strong>${rec.score.toFixed(4)}</strong></span>
+  </button>`;
+}
+
 function historyPage() {
   const pid = activePatientId();
-  const list = recordsFor(pid);
-  return {title: '历史数据', body: `<div class="stack">
-    ${chartPanel(pid, 'bar')}
-    <section class="stack" style="gap:10px">
-      <div class="section-head">${heading('测量记录')}<span class="section-meta">共 ${list.length} 条</span></div>
-      ${list.length ? `<div class="card-list">${list.map(r => recordRow(r)).join('')}</div>` : '<div class="empty-box">还没有历史测量记录</div>'}
-    </section>
-  </div>`};
+  const tab = state.historyTab === 'chew' ? 'chew' : 'jaw';
+  const jawList = recordsFor(pid);
+  const chewList = chewRecordsFor(pid);
+  const content = tab === 'chew'
+    ? `<div class="stack">
+        ${chewChartPanel(pid)}
+        <section class="stack" style="gap:10px">
+          <div class="section-head">${heading('咀嚼效率记录')}<span class="section-meta">共 ${chewList.length} 条</span></div>
+          ${chewList.length
+            ? `<div class="card-list">${chewList.map(r => chewRecordRow(r)).join('')}</div>`
+            : `<div class="empty-box">还没有咀嚼效率分析记录<div style="margin-top:10px">${button('去检测', 'chew-capture', { className: 'button secondary' })}</div></div>`}
+        </section>
+      </div>`
+    : `<div class="stack">
+        ${chartPanel(pid, 'bar')}
+        <section class="stack" style="gap:10px">
+          <div class="section-head">${heading('测量记录')}<span class="section-meta">共 ${jawList.length} 条</span></div>
+          ${jawList.length ? `<div class="card-list">${jawList.map(r => recordRow(r)).join('')}</div>` : '<div class="empty-box">还没有历史测量记录</div>'}
+        </section>
+      </div>`;
+  return {
+    title: '历史数据',
+    flushSheet: true,
+    body: `<div class="sticky-seg-bar">
+        <div class="segments" role="tablist" aria-label="切换测量项目">
+          <button type="button" role="tab" data-action="history-tab" data-value="jaw" aria-pressed="${tab === 'jaw'}">下颌运动</button>
+          <button type="button" role="tab" data-action="history-tab" data-value="chew" aria-pressed="${tab === 'chew'}">咀嚼效率</button>
+        </div>
+      </div>
+      <div class="sheet-scroll">${content}</div>`
+  };
 }
 
 // Each conversation belongs to exactly one doctor/patient pair for this demo session.
@@ -1993,9 +2390,29 @@ function clinicalRow(item) {
 function patientDetail() {
   const item = patient(state.patient);
   const records = recordsFor(item.id);
+  const chewList = chewRecordsFor(item.id);
+  const tab = state.detailTab === 'chew' ? 'chew' : 'jaw';
   const elapsed = postoperativeTime(item.date);
   const docUnread = unread(item.id);
   const target = reviewRecord(item);
+
+  const projectContent = tab === 'chew'
+    ? `${chewChartPanel(item.id, 'tooltip')}
+      <section class="stack" style="gap:10px">
+        <div class="section-head">${heading('咀嚼效率记录')}<span class="section-meta">共 ${chewList.length} 条</span></div>
+        ${chewList.length ? `<div class="card-list">${chewList.map(r => chewRecordRow(r)).join('')}</div>` : '<div class="empty-box">该患者暂无咀嚼效率分析记录</div>'}
+      </section>`
+    : `${chartPanel(item.id, 'tooltip')}
+      <section class="stack" style="gap:10px">
+        <div class="section-head">${heading('测量记录')}<span class="section-meta">共 ${records.length} 条</span></div>
+        ${records.length ? `<div class="card-list">${records.map(r => recordRow(r, { clinical: true })).join('')}</div>` : '<div class="empty-box">等待患者提交首次测量</div>'}
+      </section>`;
+
+  const footer = tab === 'chew'
+    ? button('导出咀嚼数据', 'export-chew-all', {className: 'button primary', glyph: 'download', disabled: !chewList.length})
+    : button('导出下颌数据', 'export-all', {className: 'button secondary', glyph: 'download', disabled: !records.length}) +
+      (target ? clinicalPlanButton(target) : '');
+
   return {title: '患者详情', back: 'home', body: `<div class="stack">
     <div class="row">
       <div style="display:flex;align-items:center;gap:10px">
@@ -2017,13 +2434,14 @@ function patientDetail() {
         <button type="button" class="unlink-btn" data-action="unlink">解除关联</button>
       </div>
     </section>
-    ${chartPanel(item.id, 'tooltip')}
-    <section class="stack" style="gap:10px">
-      ${heading('测量记录')}
-      ${records.length ? `<div class="card-list">${records.map(r => recordRow(r, { clinical: true })).join('')}</div>` : '<div class="empty-box">等待患者提交首次测量</div>'}
-    </section>
-  </div>`, footer: button('导出患者数据', 'export-all', {className: 'button secondary', glyph: 'download', disabled: !records.length}) +
-    (target ? clinicalPlanButton(target) : '')};
+    <div class="detail-project-tabs">
+      <div class="segments" role="tablist" aria-label="切换测量项目">
+        <button type="button" role="tab" data-action="detail-tab" data-value="jaw" aria-pressed="${tab === 'jaw'}">下颌运动 (${records.length})</button>
+        <button type="button" role="tab" data-action="detail-tab" data-value="chew" aria-pressed="${tab === 'chew'}">咀嚼效率 (${chewList.length})</button>
+      </div>
+    </div>
+    ${projectContent}
+  </div>`, footer};
 }
 
 let reviewDraft = null;
@@ -2249,8 +2667,8 @@ function planDetailPage() {
   const caution = plan.caution || tpl.caution;
   const warning = plan.warning || tpl.warning;
   const steps = planStepList(plan);
-  const isCurrent = !plan.archived && latestPublished(entry.patient)?.id === id;
-  const statusTag = plan.archived ? pill('已归档') : isCurrent ? pill('执行中', 'good') : pill('历史方案');
+  const isCurrent = latestPublished(entry.patient)?.id === id;
+  const statusTag = isCurrent ? pill('执行中', 'good') : pill('历史方案');
   const canConsult = !isClinical && Boolean(assignedDoctor(activePatientId()));
   const cautionItems = caution ? caution.split(/[；;]/).map(s => s.trim()).filter(Boolean) : [];
   const shortFreq = plan.freq.replace(/^每天\s*/, '') + '/天';
@@ -2707,6 +3125,7 @@ const pages = {
   home: () => state.role === 'patient' ? patientHome() : clinicalHome(),
   inbox: inboxPage, talk: talkPage,
   capture: capturePage, processing: processingPage, result: resultPage, history: historyPage,
+  'chew-capture': chewCapturePage, 'chew-processing': chewProcessingPage, 'chew-result': chewResultPage,
   'patient-detail': patientDetail, review: reviewPage, 'edit-review': editReviewPage,
   plan: planPage, 'plan-detail': planDetailPage, video: videoPage, manual: manualPage, faq: faqPage
 };
@@ -3016,6 +3435,47 @@ async function measurementWorkbook(records) {
   return book.build(mime+'sheet');
 }
 
+async function exportChewWorkbook(records) {
+  if (!state.signedIn || state.role !== 'clinical' || !records.length) return;
+  const book = new FileBundle();
+  const xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const main = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+  const rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  const rels = pairs => `${xml}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${pairs.map(([type,target],i)=>`<Relationship Id="rId${i+1}" Type="${rel}/${type}" Target="${target}"/>`).join('')}</Relationships>`;
+  book.file('[Content_Types].xml', `${xml}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+    <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+    <Default Extension="xml" ContentType="application/xml"/>
+    <Override PartName="/xl/workbook.xml" ContentType="${mime}sheet.main+xml"/>
+    <Override PartName="/xl/worksheets/sheet1.xml" ContentType="${mime}worksheet+xml"/>
+    <Override PartName="/xl/styles.xml" ContentType="${mime}styles+xml"/></Types>`);
+  book.file('_rels/.rels', rels([['officeDocument','xl/workbook.xml']]));
+  book.file('xl/_rels/workbook.xml.rels', rels([['worksheet','worksheets/sheet1.xml'],['styles','styles.xml']]));
+  book.file('xl/workbook.xml', `${xml}<workbook xmlns="${main}" xmlns:r="${rel}"><sheets><sheet name="咀嚼效率分析" sheetId="1" r:id="rId1"/></sheets></workbook>`);
+  book.file('xl/styles.xml', `${xml}<styleSheet xmlns="${main}">
+    <fonts count="2"><font><sz val="11"/><name val="微软雅黑"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="微软雅黑"/></font></fonts>
+    <fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF5A5CE6"/><bgColor indexed="64"/></patternFill></fill></fills>
+    <borders count="1"><border/></borders>
+    <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+    <cellXfs count="3"><xf xfId="0" fontId="0" fillId="0" borderId="0" numFmtId="0"/><xf xfId="0" fontId="1" fillId="2" borderId="0" numFmtId="0" applyFill="1" applyFont="1"/><xf xfId="0" fontId="0" fillId="0" borderId="0" numFmtId="0" applyNumberFormat="1"/></cellXfs>
+    <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`);
+  const data = [
+    ['患者编号','分析编号','分析时间','Ch0 St. Dev.','数据来源'],
+    ...records.map(r => [r.patient, r.id, r.date, Number(r.score.toFixed(4)), '原型演示'])
+  ];
+  const rows = data.map((values,i)=>`<row r="${i+1}" ht="${i ? 21 : 26}" customHeight="1">${values.map((v,j)=>{
+    const ref = String.fromCharCode(65+j)+(i+1);
+    return typeof v === 'number' ? `<c r="${ref}" s="2"><v>${v}</v></c>` :
+      `<c r="${ref}" t="inlineStr" s="${i ? 0 : 1}"><is><t>${escapeText(v)}</t></is></c>`;
+  }).join('')}</row>`).join('');
+  const widths = [16,23,25,18,16].map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('');
+  book.file('xl/worksheets/sheet1.xml',`${xml}<worksheet xmlns="${main}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths}</cols><sheetData>${rows}</sheetData><autoFilter ref="A1:E${data.length}"/></worksheet>`);
+  const blob = await book.build(mime+'sheet');
+  const prefix = `${records[0].patient}-${records.length === 1 ? records[0].id : '全部记录'}`;
+  downloadFile(blob, `${prefix}-咀嚼效率数据.xlsx`);
+  notify('已开始下载咀嚼效率 Excel');
+}
+
 function allowedExport(records) {
   return state.signedIn && state.role === 'clinical' && records.length && records.every(r =>
     r && r.patient === state.patient && state.doctor.linked.has(r.patient) && state.records.includes(r));
@@ -3221,11 +3681,8 @@ function saveProfile(form,values) {
   const radiotherapy = surgery === '关节外组织' && values.get('radiotherapy') === 'on';
   if (!surgeryTypes.includes(surgery) || !postoperativeTime(date)) return notify('请核对手术类型和日期');
   const changed=item.surgery!==surgery || item.date!==date || Boolean(item.radiotherapy)!==radiotherapy;
-  if (changed) {
-    for (const record of recordsFor(item.id)) {
-      if (record.plan) record.plan={...record.plan,archived:true};
-    }
-    if (item.id==='P-0123') state.messages=[];
+  if (changed && item.id === 'P-0123') {
+    state.messages = [];
   }
   Object.assign(item,{surgery,date,radiotherapy});
   sheet.close();
@@ -3463,6 +3920,10 @@ const actions = {
       state.consultTab = 'ai';
       state.record = null;
       state.photos = Array(4).fill(null);
+      state.chewPhotos = [null, null];
+      state.chewRecord = null;
+      state.historyTab = 'jaw';
+      state.chewChartSelected = null;
       state.loginFormDraft.patient = { name: '', phone: '', code: '' };
       state.smsAuth.patient = null;
     } else {
@@ -3509,6 +3970,40 @@ const actions = {
   login() { go('login'); },
   home() { go('home'); },
   capture() { go('capture'); },
+  'chew-capture'() { go('chew-capture'); },
+  'pick-chew-side'(value) { openChewActionSheet(Number(value)); },
+  'chew-demo-snap'() { setChewPhoto(state.pendingChewSide, demoGumPhoto(state.pendingChewSide, 0.39)); },
+  'chew-pick-file'() { chewPhotoInput.click(); },
+  'clear-chew'() {
+    for (const p of state.chewPhotos) if (p && !p.sample) URL.revokeObjectURL(p.src);
+    state.chewPhotos = [null, null];
+    render();
+    notify('已清空照片，请重新上传');
+  },
+  'submit-chew': submitChew,
+  'history-tab'(value) {
+    state.historyTab = value === 'chew' ? 'chew' : 'jaw';
+    state.chartSelected = null;
+    state.chewChartSelected = null;
+    render();
+  },
+  'chew-chart-point'(value) { state.chewChartSelected = Number(value); render(); },
+  'open-chew-record'(id) {
+    state.chewRecord = id;
+    state.chewBack = state.role === 'clinical' ? 'patient-detail' : (state.page === 'history' ? 'history' : 'home');
+    go('chew-result');
+  },
+  'detail-tab'(value) {
+    state.detailTab = value === 'chew' ? 'chew' : 'jaw';
+    state.chartSelected = null;
+    state.chewChartSelected = null;
+    render();
+  },
+  'export-chew-all'() { exportChewWorkbook(chewRecordsFor(state.patient)); },
+  'export-chew-one'(id) {
+    const rec = state.chewRecords.find(r => r.id === id && r.patient === state.patient);
+    if (rec) exportChewWorkbook([rec]);
+  },
   plan() { state.planFromResult = false; go('plan'); },
   'result-plan'() {
     state.planDetailId = state.record;
@@ -3543,8 +4038,10 @@ const actions = {
   patient(value) {
     if (state.role !== 'clinical' || !state.doctor.linked.has(value)) return;
     state.patient = value;
+    state.detailTab = 'jaw';
     state.activeMetric = 0;
     state.chartSelected = null;
+    state.chewChartSelected = null;
     go('patient-detail');
   },
   'patient-detail'() { go('patient-detail'); },
@@ -3700,6 +4197,28 @@ photoInput.addEventListener('change', async () => {
   }
   const format = file.type.split('/')[1];
   setPhoto(index, {src: url, sample: false, mirrored: false, extension: format === 'jpeg' ? 'jpg' : format});
+});
+
+chewPhotoInput.addEventListener('change', async () => {
+  const file = chewPhotoInput.files[0];
+  const side = state.pendingChewSide;
+  chewPhotoInput.value = '';
+  if (!file) return;
+  if (!/^image\/(jpeg|png|webp|gif|bmp)$/.test(file.type) || file.size > 20 * 1024 * 1024) {
+    notify('请选择受支持且不超过 20 MB 的图片');
+    return;
+  }
+  const url = URL.createObjectURL(file);
+  const preview = new Image();
+  preview.src = url;
+  try {
+    await preview.decode();
+  } catch {
+    URL.revokeObjectURL(url);
+    notify('这张图片无法打开，请重新选择');
+    return;
+  }
+  setChewPhoto(side, { src: url, sample: false });
 });
 
 document.querySelector('#brand-mark').innerHTML = opmLogoHtml('xs');
