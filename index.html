@@ -341,8 +341,8 @@ img, svg { display: block; }
 }
 .result-highlight:hover { border-color: var(--accent-border); }
 .result-highlight-time { font-size: 14.5px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
-.status-line { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-regular); }
-.status-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--green); }
+.status-line { display: flex; align-items: flex-start; gap: 6px; font-size: 12.5px; line-height: 1.5; color: var(--ink-regular); }
+.status-dot { width: 7px; height: 7px; margin-top: 6px; border-radius: 50%; flex: none; background: var(--green); }
 .status-dot.warn { background: var(--warn); }
 .status-dot.neutral { background: var(--accent); }
 
@@ -733,6 +733,16 @@ dialog .sheet-buttons .button { flex: 1; }
   border: 1px solid var(--border); color: var(--ink); font-size: 14px;
 }
 .sheet-field :is(input, textarea):focus { background: #fff; border-color: var(--accent); outline: none; }
+.sheet-check-row {
+  display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px;
+  border-radius: 12px; background: var(--fill-extra); border: 1px solid var(--border);
+  cursor: pointer; transition: background .14s ease, border-color .14s ease;
+}
+.sheet-check-row:has(input:checked) { background: var(--accent-soft); border-color: var(--accent-border); }
+.sheet-check-row input { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--accent); flex: none; cursor: pointer; }
+.sheet-check-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sheet-check-copy strong { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.sheet-check-copy small { font-size: 12px; color: var(--muted); line-height: 1.45; }
 .sheet-field textarea { line-height: 1.6; resize: vertical; min-height: 96px; }
 .char-counter { text-align: right; font-size: 11.5px; color: var(--muted); margin-top: -3px; }
 .quick-advice-label { font-size: 12px; color: var(--muted); margin-bottom: 7px; }
@@ -877,9 +887,9 @@ const seedRecords = [
 ].map(record => ({...record, photos: demoPhotos()}));
 
 const patients = [
-  {id: 'P-0123', name: '张三', phone: '13800000123', surgery: '关节软组织', date: '2026-11-11T09:00'},
-  {id: 'P-0128', name: '林悦', phone: '13800000128', surgery: '关节硬组织', date: '2026-09-10T14:00'},
-  {id: 'P-0136', name: '周然', phone: '13800000136', surgery: '关节外组织', date: '2026-06-12T10:00'}
+  {id: 'P-0123', name: '张三', phone: '13800000123', surgery: '关节软组织', date: '2026-11-11', radiotherapy: false},
+  {id: 'P-0128', name: '林悦', phone: '13800000128', surgery: '关节硬组织', date: '2026-09-10', radiotherapy: false},
+  {id: 'P-0136', name: '周然', phone: '13800000136', surgery: '关节外组织', date: '2026-06-12', radiotherapy: false}
 ];
 const doctors = [
   {
@@ -1096,7 +1106,8 @@ function recommendPlan(item, record = reviewRecord(item)) {
     else if (days <= 7) { code = 'B2'; reason = `术后 ${days} 天 · 炎症期后期`; }
     else { code = 'B3'; reason = `术后 ${days} 天 · 瘢痕形成与稳定期`; }
   } else {
-    if (days <= 3) { code = 'C1'; reason = `术后 ${days} 天 · 炎症期早期`; }
+    if (item.radiotherapy) { code = 'C4'; reason = `术后 ${days} 天 · 放疗阶段`; }
+    else if (days <= 3) { code = 'C1'; reason = `术后 ${days} 天 · 炎症期早期`; }
     else if (days <= 7) { code = 'C2'; reason = `术后 ${days} 天 · 炎症期后期`; }
     else if (days <= 28) { code = 'C3'; reason = `术后 ${days} 天 · 瘢痕期`; }
     else { code = 'C4'; reason = `术后 ${days} 天 · 纤维化期`; }
@@ -1168,7 +1179,7 @@ function matchCommonQuestion(query) {
 
 const noPlan = '医生暂没有给出方案';
 // Example outcomes are attached to fictional records. No clinical cutoffs are inferred from photos.
-const sampleCourse = {surgery: '关节软组织', date: '2026-11-11T09:00'};
+const sampleCourse = {surgery: '关节软组织', date: '2026-11-11'};
 const sampleOutcomes = new Map([
   ['M-01', 'first'], ['M-02', 'review'], ['M-03', 'expected'], ['M-04', 'expected']
 ]);
@@ -1176,14 +1187,16 @@ for (const record of seedRecords) {
   record.outcome = sampleOutcomes.get(record.id) || 'pending';
 }
 
-function postoperativeTime(date, now = localTime()) {
-  // Both inputs are Shanghai wall times. Clamp monthly anniversaries to the last day of short months.
-  const start = new Date(date + ':00Z');
-  const end = new Date(now + ':00Z');
-  const minutes = Math.floor((end - start) / 60000);
-  if (!Number.isFinite(minutes) || minutes < 0) return null;
-  const days = Math.floor(minutes / 1440);
-  const duration = days ? `${days} 天` : minutes >= 60 ? `${Math.floor(minutes / 60)} 小时` : `${minutes} 分钟`;
+function postoperativeTime(date, now = localDate()) {
+  // Day-level Shanghai calendar difference. Clamp monthly anniversaries to the last day of short months.
+  const startStr = typeof date === 'string' ? date.slice(0, 10) : '';
+  const endStr = typeof now === 'string' ? now.slice(0, 10) : '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(startStr) || !/^\d{4}-\d{2}-\d{2}$/.test(endStr)) return null;
+  const start = new Date(startStr + 'T00:00:00Z');
+  const end = new Date(endStr + 'T00:00:00Z');
+  const days = Math.floor((end - start) / 86400000);
+  if (!Number.isFinite(days) || days < 0) return null;
+  const duration = days === 0 ? '当天' : `${days} 天`;
   const milestone = [6, 3, 1].find(months => {
     const target = new Date(start);
     target.setUTCMonth(start.getUTCMonth() + months, 1);
@@ -1278,7 +1291,7 @@ function saveBindingState() {
   try {
     const customPatients = patients
       .filter(p => !['P-0123', 'P-0128', 'P-0136'].includes(p.id))
-      .map(({id, name, phone, surgery, date}) => ({id, name, phone, surgery, date}));
+      .map(({id, name, phone, surgery, date, radiotherapy}) => ({id, name, phone, surgery, date, radiotherapy: Boolean(radiotherapy)}));
     const payload = {
       patient: state.patientSignedIn && state.currentPatientId
         ? { id: state.currentPatientId, name: patient(state.currentPatientId)?.name, phone: patient(state.currentPatientId)?.phone }
@@ -1317,7 +1330,7 @@ const recordsFor = id => state.records.filter(record => record.patient === id);
 const latestPublished = id => recordsFor(id).find(r=>r.plan && !r.plan.archived);
 function reviewRecord(item) {
   const record = recordsFor(item.id)[0];
-  return record && record.date.replace(' ','T') >= item.date ? record : null;
+  return record && item.date && record.date.slice(0, 10) >= item.date.slice(0, 10) ? record : null;
 }
 function reviewStatus(item) {
   const record = reviewRecord(item);
@@ -1349,6 +1362,7 @@ const localTime = () => new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
   hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
 }).format(new Date()).replace(' ', 'T');
+const localDate = () => localTime().slice(0, 10);
 function escapeText(value) {
   return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
@@ -1515,7 +1529,7 @@ function patientHome() {
         ${latest ? `<button class="result-highlight" type="button" data-action="record" data-value="${latest.id}">
           <div class="row"><span class="result-highlight-time">${escapeText(latest.date)}</span>${chevIcon()}</div>
           ${stats(latest.values)}
-          <div class="status-line"><span class="status-dot ${dotTone}"></span><span>${escapeText(fb.title)}</span></div>
+          ${fb ? `<div class="status-line"><span class="status-dot ${dotTone}"></span><span>${escapeText(fb.title)}</span></div>` : ''}
         </button>` : '<div class="empty-box">暂无测量记录，点击上方「开始检测」完成首次测量</div>'}
       </section>
       <section class="stack" style="gap:10px">
@@ -1592,27 +1606,39 @@ function processingPage() {
 }
 
 function feedbackFor(record) {
-  const current = recordsFor(record.patient)[0];
-  if (record === current && record.patient === 'P-0123' && !hasSampleCourse(patient(record.patient))) {
-    return {title: '本次测量已记录', detail: '手术档案已更新，等待医生评估本阶段的恢复情况。', tone: 'neutral'};
+  const pat = patient(record.patient);
+  const elapsed = pat?.date ? postoperativeTime(pat.date, record.date) : null;
+  // 术后 1 周内及未关联手术日期时不做阶段数值反馈
+  if (!elapsed || elapsed.days <= 7) return null;
+  const mmo = record.values[0];
+  const overOneMonth = elapsed.days >= 30 || elapsed.stage !== '术后首月';
+  if (overOneMonth) {
+    if (mmo > 30) {
+      return {title: '张口度恢复理想（>30 mm）', detail: '请继续巩固训练，保持双侧对称', tone: 'good'};
+    }
+    if (mmo >= 25) {
+      return {title: '张口度处于 25–30 mm 区间', detail: '建议继续坚持训练，逐步扩大开口度', tone: 'neutral'};
+    }
+    return {title: '张口度偏小（<25 mm）', detail: '术后已满 1 个月，建议联系随访医生评估是否加强训练', tone: 'review'};
   }
-  if (record.outcome === 'first') {
-    return {title: '已记录首次测量', detail: '', tone: 'neutral'};
+  const list = recordsFor(record.patient);
+  const idx = list.indexOf(record);
+  const prev = idx >= 0 ? list[idx + 1] : null;
+  if (!prev) {
+    return {title: '已记录术后恢复测量', detail: '请继续按方案训练并定期复测', tone: 'neutral'};
   }
-  if (!['expected', 'ideal', 'review'].includes(record.outcome)) {
-    return {title: '本次测量已记录', detail: '等待医生评估。', tone: 'neutral'};
+  if (mmo < prev.values[0] - 2) {
+    return {title: '张口度较上次有所回落', detail: '请核对拍摄动作，必要时联系随访医生', tone: 'review'};
   }
-  if (record.outcome === 'review') {
-    return {title: '这次结果需要复核', detail: '请核对拍摄动作和照片，等待医生确认本次结果。', tone: 'review'};
+  if (mmo > prev.values[0]) {
+    return {title: '处于术后恢复期，张口度稳步提升', detail: '', tone: 'good'};
   }
-  return {
-    title: record.outcome === 'ideal' ? '本次恢复进展理想' : '本次测量符合阶段预期',
-    detail: '', tone: 'good'
-  };
+  return {title: '处于术后恢复期，请继续按方案坚持训练', detail: '', tone: 'neutral'};
 }
 
 function recoveryCard(record) {
   const feedback = feedbackFor(record);
+  if (!feedback) return '';
   return `<section class="feedback">
     <h2>${feedback.title}</h2>
     ${feedback.detail ? `<p>${feedback.detail}</p>` : ''}
@@ -1637,7 +1663,7 @@ function resultPage() {
   const isClinical = state.role === 'clinical';
   const marked = state.resultMode === 'marked';
   const fb = feedbackFor(record);
-  const dotTone = fb.tone === 'review' ? 'warn' : fb.tone === 'good' ? '' : 'neutral';
+  const dotTone = fb ? (fb.tone === 'review' ? 'warn' : fb.tone === 'good' ? '' : 'neutral') : '';
   const hasActivePlan = Boolean(record.plan && !record.plan.archived);
   const patientFooter = hasActivePlan
     ? button('在线咨询', 'ask-record', {className: 'button secondary', glyph: 'chat'}) +
@@ -1656,7 +1682,7 @@ function resultPage() {
     <section class="stack" style="gap:10px">
       ${heading('测量结果')}
       ${stats(record.values)}
-      <div class="status-line"><span class="status-dot ${dotTone}"></span><span>${escapeText(fb.title)}${fb.detail ? ` · ${escapeText(fb.detail)}` : ''}</span></div>
+      ${fb ? `<div class="status-line"><span class="status-dot ${dotTone}"></span><span>${escapeText(fb.title)}${fb.detail ? ` · ${escapeText(fb.detail)}` : ''}</span></div>` : ''}
     </section>
     <section class="stack" style="gap:10px">
       <div class="section-head">
@@ -1983,9 +2009,9 @@ function patientDetail() {
       <h3>患者档案</h3>
       <dl class="profile-dl">
         <dt>手机号</dt><dd>${maskedPhone(item.phone)}</dd>
-        <dt>手术类型</dt><dd>${escapeText(item.surgery)}</dd>
-        <dt>手术时间</dt><dd>${item.date.replace('T', ' ')}</dd>
-        <dt>术后时间</dt><dd>${elapsed.duration}</dd>
+        <dt>手术类型</dt><dd>${escapeText(item.surgery)}${item.surgery === '关节外组织' && item.radiotherapy ? '（放疗阶段）' : ''}</dd>
+        <dt>手术时间</dt><dd>${escapeText(item.date.slice(0, 10))}</dd>
+        <dt>术后时间</dt><dd>${elapsed ? elapsed.duration : '—'}</dd>
       </dl>
       <div class="profile-actions">
         <button type="button" class="profile-edit" data-action="tag">${icon('edit')}编辑手术信息</button>
@@ -2053,7 +2079,7 @@ function reviewPage() {
     <section class="review-overview-card">
       <div class="row">
         <h2>${escapeText(item.name)}</h2>
-        ${pill(`${item.surgery} · 术后 ${measurementTime(item).duration}`, 'accent')}
+        ${pill(`${item.surgery}${item.surgery === '关节外组织' && item.radiotherapy ? ' · 放疗阶段' : ''} · 术后 ${measurementTime(item).duration}`, 'accent')}
       </div>
       <p class="fine muted">本次测量 ${escapeText(target.date)}</p>
       ${stats(target.values)}
@@ -2429,7 +2455,8 @@ function answerQuestion(query) {
     return questions.find(item => item.terms.test(query))?.answer || questions[0].answer;
   }
   if (mentioned.length || /这次|本次|结果|数据|正常|测量|数值|怎么样|解读/.test(query)) {
-    return `${reading(record, indexes)}。${feedback.title}。${feedback.detail}`;
+    if (!feedback) return `${reading(record, indexes)}。术后一周内暂不进行数值反馈评估，请遵医嘱护理。`;
+    return `${reading(record, indexes)}。${feedback.title}${feedback.detail ? `，${feedback.detail}` : ''}。`;
   }
   return '可以问我测量结果、恢复趋势或如何预约挂号。';
 }
@@ -3129,7 +3156,8 @@ function patientForm(editing, id = state.patient) {
   if (!item || state.role !== 'clinical' || !state.signedIn) return;
   if (editing ? !state.doctor.linked.has(id) : assignedDoctor(id)) return;
   const initSurgery = editing ? item.surgery : '';
-  const initDate = editing ? item.date : '';
+  const initDate = editing && item.date ? item.date.slice(0, 10) : '';
+  const initRadio = editing && initSurgery === '关节外组织' && Boolean(item.radiotherapy);
   displaySheet(editing ? '编辑手术信息' : '关联患者', `<form class="patient-form" data-form="${editing ? 'tag' : 'link-patient'}" data-id="${id}">
     <div class="sheet-person-strip"><strong>${escapeText(item.name)}</strong><span>${maskedPhone(item.phone)}</span></div>
     <div class="sheet-field">
@@ -3139,19 +3167,33 @@ function patientForm(editing, id = state.patient) {
         ${surgeryTypes.map(t => `<button type="button" class="action-chip" data-pick-surgery="${escapeText(t)}" aria-pressed="${t === initSurgery}">${escapeText(t)}</button>`).join('')}
       </div>
     </div>
+    <div class="sheet-field" id="radiotherapy-wrap" ${initSurgery === '关节外组织' ? '' : 'hidden'}>
+      <label class="sheet-check-row">
+        <input type="checkbox" name="radiotherapy" ${initRadio ? 'checked' : ''}>
+        <span class="sheet-check-copy">
+          <strong>处于放疗阶段</strong>
+          <small>关节外组织术后如处于放疗阶段，将优先按放疗纤维化期方案（C4）推荐</small>
+        </span>
+      </label>
+    </div>
     <label class="sheet-field">
       <span class="sheet-field-label">手术时间</span>
-      <input type="datetime-local" name="date" required max="${localTime()}" value="${escapeText(initDate)}">
+      <input type="date" name="date" required max="${localDate()}" value="${escapeText(initDate)}">
     </label>
     <output class="elapsed" hidden></output>
     <p class="form-error" role="alert" hidden></p>
     <button class="button primary" type="submit" style="width:100%" disabled>${editing ? '保存' : '确认关联'}</button>
   </form>`);
   const form = sheet.querySelector('form');
+  const radioWrap = sheet.querySelector('#radiotherapy-wrap');
   sheet.querySelectorAll('[data-pick-surgery]').forEach(btn => {
     btn.addEventListener('click', () => {
-      form.elements.surgery.value = btn.dataset.pickSurgery;
+      const picked = btn.dataset.pickSurgery;
+      form.elements.surgery.value = picked;
       sheet.querySelectorAll('[data-pick-surgery]').forEach(b => b.setAttribute('aria-pressed', b === btn));
+      const isExtra = picked === '关节外组织';
+      radioWrap.hidden = !isExtra;
+      if (!isExtra) form.elements.radiotherapy.checked = false;
       refreshProfileForm();
     });
   });
@@ -3163,14 +3205,14 @@ function patientForm(editing, id = state.patient) {
 function refreshProfileForm() {
   const form = sheet.querySelector('.patient-form');
   const fields = form.elements;
-  fields.date.max = localTime();
+  fields.date.max = localDate();
   const elapsed = postoperativeTime(fields.date.value, fields.date.max);
   const output = form.querySelector('.elapsed');
   output.hidden = !elapsed;
   output.textContent = elapsed ? `术后 ${elapsed.duration}` : '';
   const error = form.querySelector('.form-error');
   error.hidden = !fields.date.validity.rangeOverflow;
-  error.textContent = error.hidden ? '' : '手术时间不能晚于当前时间。';
+  error.textContent = error.hidden ? '' : '手术日期不能晚于今天。';
   form.querySelector('[type="submit"]').disabled = !fields.surgery.value || !elapsed || fields.date.validity.rangeOverflow;
 }
 
@@ -3180,15 +3222,16 @@ function saveProfile(form,values) {
   if (!item || !state.signedIn || !sheet.open || !form.checkValidity()) return;
   if (editing ? !state.doctor.linked.has(item.id) : assignedDoctor(item.id)) return notify('关联状态已变化，请返回列表查看');
   const surgery=values.get('surgery'), date=values.get('date');
-  if (!surgeryTypes.includes(surgery) || !postoperativeTime(date)) return notify('请核对手术类型和时间');
-  const changed=item.surgery!==surgery || item.date!==date;
+  const radiotherapy = surgery === '关节外组织' && values.get('radiotherapy') === 'on';
+  if (!surgeryTypes.includes(surgery) || !postoperativeTime(date)) return notify('请核对手术类型和日期');
+  const changed=item.surgery!==surgery || item.date!==date || Boolean(item.radiotherapy)!==radiotherapy;
   if (changed) {
     for (const record of recordsFor(item.id)) {
       if (record.plan) record.plan={...record.plan,archived:true};
     }
     if (item.id==='P-0123') state.messages=[];
   }
-  Object.assign(item,{surgery,date});
+  Object.assign(item,{surgery,date,radiotherapy});
   sheet.close();
   if (editing) {
     render();
@@ -3613,7 +3656,7 @@ document.addEventListener('submit', event => {
     if (!matchedPatient) {
       let seq = patients.length + 1;
     while (patients.some(p => p.id === 'P-NEW-' + seq)) seq++;
-    matchedPatient = { id: 'P-NEW-' + seq, name, phone, surgery: '', date: '' };
+    matchedPatient = { id: 'P-NEW-' + seq, name, phone, surgery: '', date: '', radiotherapy: false };
 
       patients.push(matchedPatient);
     }
@@ -3670,7 +3713,7 @@ document.querySelector('#brand-mark').innerHTML = opmLogoHtml('xs');
   if (Array.isArray(saved.customPatients)) {
     for (const item of saved.customPatients) {
       if (item?.id && !patients.some(p => p.id === item.id || p.phone === item.phone)) {
-        patients.push(item);
+        patients.push({ ...item, date: item.date ? item.date.slice(0, 10) : '', radiotherapy: Boolean(item.radiotherapy) });
       }
     }
   }
