@@ -155,6 +155,8 @@ img, svg { display: block; }
   padding: 0 8px; border-radius: 999px; color: var(--ink-regular); font-size: 13px; font-weight: 500; white-space: nowrap; transition: .15s ease;
 }
 .segments button[aria-pressed="true"] { background: var(--surface); color: var(--accent); font-weight: 700; box-shadow: var(--shadow-pill); }
+.segments.compact { width: 50%; min-width: 172px; max-width: 204px; padding: 2px; }
+.segments.compact button { height: 28px; font-size: 12.5px; padding: 0 10px; }
 .seg-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--danger); display: inline-block; margin-left: 2px; vertical-align: top; }
 
 /* Bottom Fixed Controls & Tabbar */
@@ -2187,7 +2189,7 @@ function historyPage() {
     title: '历史数据',
     flushSheet: true,
     body: `<div class="sticky-seg-bar">
-        <div class="segments" role="tablist" aria-label="切换测量项目">
+        <div class="segments compact" role="tablist" aria-label="切换测量项目">
           <button type="button" role="tab" data-action="history-tab" data-value="jaw" aria-pressed="${tab === 'jaw'}">下颌运动</button>
           <button type="button" role="tab" data-action="history-tab" data-value="chew" aria-pressed="${tab === 'chew'}">咀嚼效率</button>
         </div>
@@ -2435,9 +2437,9 @@ function patientDetail() {
       </div>
     </section>
     <div class="detail-project-tabs">
-      <div class="segments" role="tablist" aria-label="切换测量项目">
-        <button type="button" role="tab" data-action="detail-tab" data-value="jaw" aria-pressed="${tab === 'jaw'}">下颌运动 (${records.length})</button>
-        <button type="button" role="tab" data-action="detail-tab" data-value="chew" aria-pressed="${tab === 'chew'}">咀嚼效率 (${chewList.length})</button>
+      <div class="segments compact" role="tablist" aria-label="切换测量项目">
+        <button type="button" role="tab" data-action="detail-tab" data-value="jaw" aria-pressed="${tab === 'jaw'}">下颌运动</button>
+        <button type="button" role="tab" data-action="detail-tab" data-value="chew" aria-pressed="${tab === 'chew'}">咀嚼效率</button>
       </div>
     </div>
     ${projectContent}
