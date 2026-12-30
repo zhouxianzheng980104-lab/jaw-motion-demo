@@ -74,18 +74,8 @@ img, svg { display: block; }
 .demo-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: center;
   padding: 0 6px;
-}
-.demo-brand {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #55586e;
-  white-space: nowrap;
 }
 .role-switch {
   display: flex;
@@ -933,11 +923,7 @@ dialog .sheet-buttons .button { flex: 1; }
 </head>
 <body>
   <div class="stage">
-    <header class="demo-bar" id="topbar" aria-label="原型演示控制栏">
-      <div class="demo-brand">
-        <span id="brand-mark" aria-hidden="true"></span>
-        <span>颌位测量助手 · 原型演示</span>
-      </div>
+    <header class="demo-bar" id="topbar" aria-label="原型演示端切换">
       <div class="role-switch" aria-label="切换演示端">
         <button type="button" data-action="role" data-value="patient" aria-pressed="true">患者端</button>
         <button type="button" data-action="role" data-value="clinical" aria-pressed="false">医护端</button>
@@ -4271,7 +4257,6 @@ chewPhotoInput.addEventListener('change', async () => {
   setChewPhoto(side, { src: url, sample: false });
 });
 
-document.querySelector('#brand-mark').innerHTML = opmLogoHtml('xs');
 (function bootstrapBinding() {
   const saved = loadSavedBinding();
   if (!saved) return render();
